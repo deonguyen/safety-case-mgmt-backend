@@ -57,7 +57,7 @@ def remove_initial_data(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("safety_case_mgmt_backend_app", "0001_initial"),   
+        # ("safety_case_mgmt_backend_app", "0001_initial"),   
     ]
 
     operations = [
