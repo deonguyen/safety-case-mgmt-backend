@@ -1,0 +1,46 @@
+from django.db import models
+from django.contrib.auth.models import User
+from safety_case_mgmt_backend_app.models.safety_case_level_model import SafetyCaseLevelModel
+from safety_case_mgmt_backend_app.models.safety_case_type_model import SafetyCaseTypeModel
+from .base_model import AuditBaseModel
+
+
+class SafetyCaseModel(AuditBaseModel):
+    """Represents a category created by a user."""
+
+    code = models.CharField(max_length=255, unique=True)
+    level = models.ForeignKey(
+        SafetyCaseLevelModel,
+        related_name="safety_case_level_id_x_level_id",
+        on_delete=models.DO_NOTHING,
+        db_column="level_id",
+        null=True,
+        blank=True,
+    )
+    name = models.CharField(max_length=255)
+    owner = models.ForeignKey(
+        User,
+        related_name="safety_case_owner_x_user_id",
+        on_delete=models.DO_NOTHING,
+        db_column="owner_user_id",
+        null=True,
+        blank=True,
+    )
+    statement = models.TextField(blank=True)
+    status = models.CharField(max_length=255, blank=True, null=True)
+    type = models.ForeignKey(
+        SafetyCaseTypeModel,
+        related_name="safety_case_type_id_x_type_id",
+        on_delete=models.DO_NOTHING,
+        db_column="type_id",
+        null=True,
+        blank=True,
+    )
+
+    def __str__(self):
+        return self.code
+
+    class Meta:
+        db_table = "safety_case"
+        verbose_name_plural = "Safety Cases"
+        verbose_name = "Safety Case"

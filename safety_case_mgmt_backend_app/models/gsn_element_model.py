@@ -1,6 +1,6 @@
 from django.db import models
 
-from safety_case_mgmt_backend_app.models.base_model import AuditBaseModel
+from .base_model import AuditBaseModel
 
 
 class GsnElementModel(AuditBaseModel):
@@ -18,5 +18,5 @@ class GsnElementModel(AuditBaseModel):
 
     class Meta:
         db_table = "gsn_element"
-        verbose_name_plural = "Gsn Elements"
-        verbose_name = "Gsn Element"
+        verbose_name_plural = "GSN Elements"
+        verbose_name = "GSN Element"
