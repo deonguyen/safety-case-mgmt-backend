@@ -1,3 +1,4 @@
+from .base_model import AuditBaseModel
 from .iso26262 import (
     ASILChoice,
     LifecyclePhase,
@@ -21,6 +22,7 @@ from .gsn import (
 )
 
 __all__ = [
+    'AuditBaseModel',
     'ASILChoice', 'LifecyclePhase', 'WorkProductType', 'SafetyCaseStatus',
     'ConfirmationMeasureType', 'IndependenceLevel', 'SafetyCase',
     'WorkProduct', 'ConfirmationMeasure', 'GSNModule', 'Goal',
