@@ -39,10 +39,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'safety_case_mgmt_backend_app',
-    'allauth',
-    'allauth.account',
-    'allauth.socialaccount',
-    'allauth.socialaccount.providers.microsoft',
 ]
 
 MIDDLEWARE = [
@@ -51,9 +47,9 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'safety_case_mgmt_backend_app.services.azure_auth_middleware.AzureEntraIDMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'allauth.account.middleware.AccountMiddleware',
 ]
 
 ROOT_URLCONF = 'safety_case_mgmt_backend_project.urls'
@@ -92,7 +88,6 @@ DATABASES = {
 
 AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',
-    'allauth.account.auth_backends.AuthenticationBackend',
 ]
 
 
@@ -142,19 +137,10 @@ MAILERS = {
     },
 }
 
-# Authentication (Local + Azure Entra ID SSO)
+# Authentication
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'
 
-ACCOUNT_LOGIN_METHODS = {'email', 'username'}
-ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
-
-SOCIALACCOUNT_PROVIDERS = {
-    'microsoft': {
-        'TENANT': os.environ.get('AZURE_TENANT_ID', 'common'),
-        'APP': {
-            'client_id': os.environ.get('AZURE_CLIENT_ID', ''),
-            'secret': os.environ.get('AZURE_CLIENT_SECRET', ''),
-        },
-    }
-}
+# Azure Entra ID SSO Configuration
+AZURE_TENANT_ID = os.environ.get('AZURE_TENANT_ID', 'f9c1f0de-ae57-45ec-858b-4fef769bc363')
+AZURE_CLIENT_ID = os.environ.get('AZURE_CLIENT_ID', '0703cc04-4aae-486f-a0db-ca610521cf13')
