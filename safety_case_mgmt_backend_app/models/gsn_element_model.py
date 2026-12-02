@@ -9,9 +9,6 @@ class GsnElementModel(AuditBaseModel):
     type = models.CharField(max_length=255, unique=True)
     shape = models.CharField(max_length=255)
     description = models.TextField(blank=True, null=True)
-    # relationship = models.CharField(max_length=255, blank=True, null=True)
-    # element_decorator = models.CharField(max_length=255, blank=True, null=True)
-    # modular_and_pattern_element = models.CharField(max_length=255, blank=True, null=True)
 
     def __str__(self):
         return self.type

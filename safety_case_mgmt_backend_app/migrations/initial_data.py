@@ -74,7 +74,7 @@ GSN_DECORATORS_MODIFIERS = [
 ]
 
 SAFETY_CASE_LEVELS = [
-    {"code": "0", "name": "Goal"},
+    {"code": "0", "name": "Top Goal"},
     {"code": "1", "name": "Organizational Safety & Trust"},
     {"code": "2", "name": "User Safety"},
     {"code": "3", "name": "Cybersecurity"},
