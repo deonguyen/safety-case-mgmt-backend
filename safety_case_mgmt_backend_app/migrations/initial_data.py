@@ -129,7 +129,7 @@ def create_initial_data(apps, schema_editor):
     if owner:
         project_data = {
             "code": "PROJ-001",
-            "name": "SQNA Safety Case Management",
+            "name": "SQNA SCM",
             "description": "This is the test project created by migration.",
             "owner": owner,
             "created_by": owner,
