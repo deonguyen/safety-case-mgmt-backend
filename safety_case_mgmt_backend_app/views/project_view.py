@@ -22,7 +22,7 @@ class ProjectViewSet(viewsets.ModelViewSet):
     pagination_class = StandardResultsSetPagination
     permission_classes = [permissions.IsAuthenticated]
     filter_backends = [django_filters.rest_framework.DjangoFilterBackend]
-    filterset_fields = ["code", "name", "owner_user"]
+    filterset_fields = ["code", "name", "owner"]
 
     def create(self, request, *args, **kwargs):
         mutable_data = request.data.copy()

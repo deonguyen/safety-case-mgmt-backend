@@ -3,11 +3,109 @@
 import os
 from django.db import migrations
 
+GSN_ELEMENTS = [
+    {"type": "Goal", "shape": "Rectangle"},
+    {"type": "Strategy", "shape": "Parallelogram"},
+    {"type": "Solution", "shape": "Circle"},
+    {"type": "Context", "shape": "Rounded Rectangle"},
+    {"type": "Assumption", "shape": "Oval with an A at the bottom right"},
+    {"type": "Justification", "shape": "Oval with a J at the bottom right"},
+]
+
+GSN_MODULAR_DIALECTIC = [
+    {"type": "Module", "shape": "Rectangle with a smaller top-left tab", "description": "Modular extension container for architecture views."},
+    {"type": "Contract", "shape": "Rectangle with a smaller top-left tab", "description": "Inter-module contract/interface element."},
+    {"type": "Away Goal", "shape": "Rectangle with a horizontal dividing line near bottom", "description": "Away element referencing a Goal from an external module."},
+    {"type": "Away Solution", "shape": "Circle with a horizontal dividing line near bottom", "description": "Away element referencing a Solution from an external module."},
+    {"type": "Away Context", "shape": "Rounded Rectangle with a horizontal dividing line near bottom", "description": "Away element referencing a Context from an external module."},
+    {"type": "Away Assumption", "shape": "Oval with an A and horizontal dividing line near bottom", "description": "Away element referencing an Assumption from an external module."},
+    {"type": "Away Justification", "shape": "Oval with a J and horizontal dividing line near bottom", "description": "Away element referencing a Justification from an external module."},
+]
+
+GSN_RELATIONSHIPS = [
+    {
+        "type": "SupportedBy",
+        "shape": "Solid line with a filled black arrowhead",
+        "description": "Solid line with a filled black arrowhead indicating inferential or evidential support (e.g., Goal to sub-Goal, Strategy to Goal, or Goal to Solution).",
+    },
+    {
+        "type": "InContextOf",
+        "shape": "Solid line with a hollow arrowhead",
+        "description": "Solid line with a hollow (unfilled) arrowhead linking a Goal or Strategy to its Context, Assumption, or Justification.",
+    },
+    {
+        "type": "Challenges",
+        "shape": "Dashed line with an open 'V' arrowhead",
+        "description": "Dashed line with an open 'V' arrowhead for dialectic arguments, pointing from a challenging element to the element or relationship it disputes.",
+    },
+]
+
+GSN_DECORATORS_MODIFIERS = [
+    {
+        "type": "Undeveloped",
+        "shape": "Hollow diamond at the bottom",
+        "description": "Placed at the bottom of a Goal or Strategy showing the argument branch is incomplete and requires further breakdown.",
+    },
+    {
+        "type": "Uninstantiated",
+        "shape": "Hollow triangle at the bottom",
+        "description": "Placed at the bottom of an element indicating an abstract placeholder that must be replaced with concrete data.",
+    },
+    {
+        "type": "Undeveloped & Uninstantiated",
+        "shape": "Hollow diamond with a horizontal line through it",
+        "description": "Hollow diamond with a horizontal line through it, combining both undeveloped and uninstantiated states.",
+    },
+    {
+        "type": "Assurance Claim Point (ACP)",
+        "shape": "Small solid black square with {ACP ID} label",
+        "description": "Placed on a relationship line or element with an {ACP ID} label to link to a separate confidence argument.",
+    },
+    {
+        "type": "Defeated",
+        "shape": "'X' superimposed over element or relationship line",
+        "description": "Superimposed 'X' showing an element or relationship line has been successfully refuted by a challenge.",
+    },
+    {
+        "type": "Pattern Multiplicity & Optionality",
+        "shape": "Solid or hollow circles with cardinality ranges",
+        "description": "Solid or hollow circles (e.g. 0..* or 1..*) on links within GSN Patterns/Templates to show optional or repeated branches.",
+    },
+]
+
+SAFETY_CASE_LEVELS = [
+    {"code": "0", "name": "Goal"},
+    {"code": "1", "name": "Organizational Safety & Trust"},
+    {"code": "2", "name": "User Safety"},
+    {"code": "3", "name": "Cybersecurity"},
+    {"code": "4", "name": "Software Safety"},
+    {"code": "5", "name": "Software Performance"},
+    {"code": "6", "name": "System Safety"},
+    {"code": "7", "name": "Compliance"},
+]
+
+
+def _get_model(apps, model_name):
+    """Retrieve model from historical migration apps or fallback to global apps."""
+    try:
+        return apps.get_model("safety_case_mgmt_backend_app", model_name)
+    except LookupError:
+        try:
+            from django.apps import apps as global_apps
+            return global_apps.get_model("safety_case_mgmt_backend_app", model_name)
+        except LookupError:
+            return None
+
 
 def create_initial_data(apps, schema_editor):
-    """Create initial users, Component, Function, and Project data."""
+    """Create initial users, Project, GSN Elements, Relationships, and Decorators/Modifiers."""
     User = apps.get_model("auth", "User")
     ProjectModel = apps.get_model("safety_case_mgmt_backend_app", "ProjectModel")
+    GsnElementModel = _get_model(apps, "GsnElementModel")
+    GsnRelationshipModel = _get_model(apps, "GsnRelationshipModel")
+    GsnDecoratorModifierModel = _get_model(apps, "GsnDecoratorModifierModel")
+    GsnModularDialecticModel = _get_model(apps, "GsnModularDialecticModel")
+    SafetyCaseLevelModel = _get_model(apps, "SafetyCaseLevelModel")
     
     # 1. Create Users
     username = os.environ.get("DJANGO_SUPERUSER_USERNAME", "admin")
@@ -41,11 +139,79 @@ def create_initial_data(apps, schema_editor):
         if not project:
             project = ProjectModel.objects.create(**project_data)
 
+    # 3. Create GSN Elements
+    if GsnElementModel:
+        # Clean up any modular elements previously seeded into GsnElementModel
+        GsnElementModel.objects.filter(type__in=[item["type"] for item in GSN_MODULAR_DIALECTIC]).delete()
+        for item in GSN_ELEMENTS:
+            defaults = {"shape": item["shape"]}
+            if "description" in item:
+                defaults["description"] = item["description"]
+            GsnElementModel.objects.update_or_create(
+                type=item["type"],
+                defaults=defaults,
+            )
+
+    # 4. Create GSN Relationships
+    if GsnRelationshipModel:
+        for item in GSN_RELATIONSHIPS:
+            GsnRelationshipModel.objects.update_or_create(
+                type=item["type"],
+                defaults={
+                    "shape": item["shape"],
+                    "description": item.get("description", ""),
+                },
+            )
+
+    # 5. Create GSN Decorators & Modifiers
+    if GsnDecoratorModifierModel:
+        for item in GSN_DECORATORS_MODIFIERS:
+            GsnDecoratorModifierModel.objects.update_or_create(
+                type=item["type"],
+                defaults={
+                    "shape": item["shape"],
+                    "description": item.get("description", ""),
+                },
+            )
+
+    # 6. Create GSN Modular & Dialectic Elements
+    if GsnModularDialecticModel:
+        for item in GSN_MODULAR_DIALECTIC:
+            GsnModularDialecticModel.objects.update_or_create(
+                type=item["type"],
+                defaults={
+                    "shape": item["shape"],
+                    "description": item.get("description", ""),
+                },
+            )
+
+    # 7. Create Safety Case Levels
+    if SafetyCaseLevelModel:
+        field_names = [f.name for f in SafetyCaseLevelModel._meta.fields]
+        for item in SAFETY_CASE_LEVELS:
+            defaults = {
+                "name": item["name"],
+                "description": item.get("description", ""),
+            }
+            if owner:
+                if "created_by" in field_names:
+                    defaults["created_by"] = owner
+                if "modified_by" in field_names:
+                    defaults["modified_by"] = owner
+            SafetyCaseLevelModel.objects.update_or_create(
+                code=item["code"],
+                defaults=defaults,
+            )
 
 def remove_initial_data(apps, schema_editor):
     """Rollback initial data creation."""
     ProjectModel = apps.get_model("safety_case_mgmt_backend_app", "ProjectModel")
     User = apps.get_model("auth", "User")
+    GsnElementModel = _get_model(apps, "GsnElementModel")
+    GsnRelationshipModel = _get_model(apps, "GsnRelationshipModel")
+    GsnDecoratorModifierModel = _get_model(apps, "GsnDecoratorModifierModel")
+    GsnModularDialecticModel = _get_model(apps, "GsnModularDialecticModel")
+    SafetyCaseLevelModel = _get_model(apps, "SafetyCaseLevelModel")
 
     # 1. Remove initial Project
     ProjectModel.objects.filter(code="PROJ-001").delete()
@@ -53,6 +219,31 @@ def remove_initial_data(apps, schema_editor):
     # 2. Remove initial superuser
     username = os.environ.get("DJANGO_SUPERUSER_USERNAME", "admin")
     User.objects.filter(username=username).delete()
+
+    # 3. Remove initial GSN Elements
+    if GsnElementModel:
+        types = [item["type"] for item in GSN_ELEMENTS]
+        GsnElementModel.objects.filter(type__in=types).delete()
+
+    # 4. Remove initial GSN Relationships
+    if GsnRelationshipModel:
+        rel_types = [item["type"] for item in GSN_RELATIONSHIPS]
+        GsnRelationshipModel.objects.filter(type__in=rel_types).delete()
+
+    # 5. Remove initial GSN Decorators & Modifiers
+    if GsnDecoratorModifierModel:
+        dec_types = [item["type"] for item in GSN_DECORATORS_MODIFIERS]
+        GsnDecoratorModifierModel.objects.filter(type__in=dec_types).delete()
+
+    # 6. Remove initial GSN Modular & Dialectic Elements
+    if GsnModularDialecticModel:
+        modular_types = [item["type"] for item in GSN_MODULAR_DIALECTIC]
+        GsnModularDialecticModel.objects.filter(type__in=modular_types).delete()
+
+    # 7. Remove initial Safety Case Levels
+    if SafetyCaseLevelModel:
+        level_codes = [item["code"] for item in SAFETY_CASE_LEVELS]
+        SafetyCaseLevelModel.objects.filter(code__in=level_codes).delete()
 
 
 class Migration(migrations.Migration):

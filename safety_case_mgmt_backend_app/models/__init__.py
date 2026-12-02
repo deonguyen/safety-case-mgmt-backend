@@ -1,12 +1,28 @@
+from safety_case_mgmt_backend_app.models.gsn_decorator_modifier_model import (
+    GsnDecoratorModifierModel,
+)
 from safety_case_mgmt_backend_app.models.gsn_element_model import GsnElementModel
+from safety_case_mgmt_backend_app.models.gsn_modular_dialectic_model import (
+    GsnModularDialecticModel,
+)
+from safety_case_mgmt_backend_app.models.gsn_relationship_model import (
+    GsnRelationshipModel,
+)
 from safety_case_mgmt_backend_app.models.project_model import ProjectModel
-from safety_case_mgmt_backend_app.models.safety_case_level_model import SafetyCaseLevelModel
+from safety_case_mgmt_backend_app.models.safety_case_level_model import (
+    SafetyCaseLevelModel,
+)
 from safety_case_mgmt_backend_app.models.safety_case_model import SafetyCaseModel
-from safety_case_mgmt_backend_app.models.safety_case_type_model import SafetyCaseTypeModel
+from safety_case_mgmt_backend_app.models.safety_case_type_model import (
+    SafetyCaseTypeModel,
+)
 from safety_case_mgmt_backend_app.models.user_setting_model import UserSettingModel
 
 __all__ = [
+    "GsnDecoratorModifierModel",
     "GsnElementModel",
+    "GsnModularDialecticModel",
+    "GsnRelationshipModel",
     "ProjectModel",
     "SafetyCaseLevelModel",
     "SafetyCaseModel",
