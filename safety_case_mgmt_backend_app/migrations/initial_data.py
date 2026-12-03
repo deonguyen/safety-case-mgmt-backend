@@ -84,6 +84,24 @@ SAFETY_CASE_LEVELS = [
     {"code": "7", "name": "Compliance"},
 ]
 
+GSN_CLAIM_ARGUMENT_EVIDENCE = [
+    {
+        "type": "Claim",
+        "shape": "Blue Oval / Circle",
+        "description": "A true-or-false statement asserting a specific property of the system or subsystem.",
+    },
+    {
+        "type": "Argument",
+        "shape": "Green Rounded Rectangle",
+        "description": "The inference rule or reasoning step linking sub-claims or evidence to a parent claim.",
+    },
+    {
+        "type": "Evidence",
+        "shape": "Pink Rectangle",
+        "description": "Artifacts, test results, or operational data used as the foundation for an argument.",
+    },
+]
+
 
 def _get_model(apps, model_name):
     """Retrieve model from historical migration apps or fallback to global apps."""
@@ -106,6 +124,7 @@ def create_initial_data(apps, schema_editor):
     GsnDecoratorModifierModel = _get_model(apps, "GsnDecoratorModifierModel")
     GsnModularDialecticModel = _get_model(apps, "GsnModularDialecticModel")
     SafetyCaseLevelModel = _get_model(apps, "SafetyCaseLevelModel")
+    GsnClaimArgumentEvidenceModel = _get_model(apps, "GsnClaimArgumentEvidenceModel")
     
     # 1. Create Users
     username = os.environ.get("DJANGO_SUPERUSER_USERNAME", "admin")
@@ -202,6 +221,18 @@ def create_initial_data(apps, schema_editor):
                 code=item["code"],
                 defaults=defaults,
             )
+            
+    # 8. Create GSN Claim, Argument, and Evidence Elements
+    if GsnClaimArgumentEvidenceModel:
+        for item in GSN_CLAIM_ARGUMENT_EVIDENCE:
+            GsnClaimArgumentEvidenceModel.objects.update_or_create(
+                type=item["type"],
+                defaults={
+                    "shape": item["shape"],
+                    "description": item.get("description", ""),
+                },
+            )
+
 
 def remove_initial_data(apps, schema_editor):
     """Rollback initial data creation."""
@@ -212,6 +243,7 @@ def remove_initial_data(apps, schema_editor):
     GsnDecoratorModifierModel = _get_model(apps, "GsnDecoratorModifierModel")
     GsnModularDialecticModel = _get_model(apps, "GsnModularDialecticModel")
     SafetyCaseLevelModel = _get_model(apps, "SafetyCaseLevelModel")
+    GsnClaimArgumentEvidenceModel = _get_model(apps, "GsnClaimArgumentEvidenceModel")
 
     # 1. Remove initial Project
     ProjectModel.objects.filter(code="PROJ-001").delete()
@@ -244,6 +276,11 @@ def remove_initial_data(apps, schema_editor):
     if SafetyCaseLevelModel:
         level_codes = [item["code"] for item in SAFETY_CASE_LEVELS]
         SafetyCaseLevelModel.objects.filter(code__in=level_codes).delete()
+
+    # 8. Remove initial GSN Claim, Argument, and Evidence Elements
+    if GsnClaimArgumentEvidenceModel:
+        cae_types = [item["type"] for item in GSN_CLAIM_ARGUMENT_EVIDENCE]
+        GsnClaimArgumentEvidenceModel.objects.filter(type__in=cae_types).delete()
 
 
 class Migration(migrations.Migration):

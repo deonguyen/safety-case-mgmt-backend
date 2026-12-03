@@ -10,15 +10,15 @@ from .base_model import AuditBaseModel
 class SafetyCaseLayoutModel(AuditBaseModel):
     """Represents a category created by a user."""
 
-    name = models.CharField(max_length=255, unique=True)
     layout = models.JSONField()
+    name = models.CharField(max_length=255, unique=True)
     user = models.ForeignKey(
         User,
         related_name="safety_case_layout_user_id_x_user_id",
         on_delete=models.DO_NOTHING,
         db_column="user_id",
     )
-   
+
     def __str__(self):
         return self.name
 
