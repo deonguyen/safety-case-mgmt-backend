@@ -93,7 +93,7 @@ def verify_entra_token(token: str) -> Tuple[object, dict]:
             signing_key.key,
             algorithms=["RS256"],
             audience=_ACCEPTED_AUDIENCES,
-            options={"verify_iss": False, "verify_signature": True},
+            options={"verify_iss": True, "verify_signature": True},
         )
     except jwt.ExpiredSignatureError:
         raise ValueError("Token has expired.")
@@ -151,6 +151,13 @@ class EntraIDTokenMiddleware(BaseAuthentication):
     """DRF Authentication class for backward compatibility or view-level auth."""
 
     def authenticate(self, request):
+        # Reuse user and token already verified by AzureEntraIDMiddleware
+        django_request = getattr(request, "_request", request)
+        cached_user = getattr(django_request, "user", None)
+        cached_auth = getattr(django_request, "auth", None)
+        if cached_user and cached_user.is_authenticated and cached_auth is not None:
+            return cached_user, cached_auth
+
         token = extract_token(request)
         if not token:
             return None

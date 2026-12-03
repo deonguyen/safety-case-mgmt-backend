@@ -25,20 +25,35 @@ class SafetyCaseViewSet(viewsets.ModelViewSet):
     pagination_class = StandardResultsSetPagination
     permission_classes = [permissions.IsAuthenticated]
     filter_backends = [django_filters.rest_framework.DjangoFilterBackend]
-    filterset_fields = ["code", "name", "status", "owner", "level", "type"]
+    filterset_fields = [
+        "code",
+        "level_id",
+        "level",
+        "name",
+        "owner_id",
+        "owner",
+        "parent_id",
+        "parent",
+        "status",
+        "type_id",
+        "type",
+    ]
 
     def create(self, request, *args, **kwargs):
-        mutable_data = request.data.copy()
+        try:
+            mutable_data = request.data.copy()
 
-        for field in ["owner", "level", "type"]:
-            field_id = f"{field}_id"
-            if field_id in mutable_data:
-                mutable_data[field] = mutable_data.get(field_id)
+            # for field in ["owner_id", "level_id", "type_id"]:
+            #     if field in mutable_data:
+            #         mutable_data[field] = mutable_data.get(field)
 
-        serializer = self.get_serializer(data=mutable_data)
-        serializer.is_valid(raise_exception=True)
-        self.perform_create(serializer)
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
+            serializer = self.get_serializer(data=mutable_data)
+            serializer.is_valid(raise_exception=True)
+            self.perform_create(serializer)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        except Exception as exc:
+            error_detail = exc.detail if hasattr(exc, "detail") else str(exc)
+            return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)
 
     def update(self, request, *args, **kwargs):
         partial = kwargs.pop("partial", False)

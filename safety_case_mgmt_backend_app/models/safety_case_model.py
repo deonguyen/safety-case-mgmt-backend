@@ -1,7 +1,9 @@
 from django.db import models
 from django.contrib.auth.models import User
-from safety_case_mgmt_backend_app.models.safety_case_level_model import SafetyCaseLevelModel
-from safety_case_mgmt_backend_app.models.safety_case_type_model import SafetyCaseTypeModel
+from safety_case_mgmt_backend_app.models.gsn_element_model import GsnElementModel
+from safety_case_mgmt_backend_app.models.safety_case_level_model import (
+    SafetyCaseLevelModel,
+)
 from .base_model import AuditBaseModel
 
 
@@ -26,10 +28,18 @@ class SafetyCaseModel(AuditBaseModel):
         null=True,
         blank=True,
     )
+    parent = models.ForeignKey(
+        "self",
+        related_name="safety_case_parent_id_x_parent_id",
+        on_delete=models.DO_NOTHING,
+        db_column="parent_id",
+        null=True,
+        blank=True,
+    )
     statement = models.TextField(blank=True)
     status = models.CharField(max_length=255, blank=True, null=True)
     type = models.ForeignKey(
-        SafetyCaseTypeModel,
+        GsnElementModel,
         related_name="safety_case_type_id_x_type_id",
         on_delete=models.DO_NOTHING,
         db_column="type_id",

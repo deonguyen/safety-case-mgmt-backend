@@ -26,6 +26,7 @@ class UserSettingViewSet(viewsets.ModelViewSet):
     def list(self, request, *args, **kwargs):
         queryset = self.filter_queryset(self.get_queryset())
         item = queryset.first()
+        data = None
         if item:
             serializer = self.get_serializer(item)
             data = serializer.data
