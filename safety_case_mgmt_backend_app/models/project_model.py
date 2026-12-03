@@ -11,9 +11,9 @@ class ProjectModel(AuditBaseModel):
     name = models.CharField(max_length=255)
     owner = models.ForeignKey(
         User,
-        related_name="project_owner_x_user_id",
+        related_name="project_owner_id_x_user_id",
         on_delete=models.DO_NOTHING,
-        db_column="owner_user_id",
+        db_column="owner_id",
     )
 
     def __str__(self):

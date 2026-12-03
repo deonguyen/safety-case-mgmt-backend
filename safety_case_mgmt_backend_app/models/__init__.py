@@ -12,6 +12,12 @@ from safety_case_mgmt_backend_app.models.project_model import ProjectModel
 from safety_case_mgmt_backend_app.models.safety_case_level_model import (
     SafetyCaseLevelModel,
 )
+from safety_case_mgmt_backend_app.models.safety_case_layout_model import (
+    SafetyCaseLayoutModel,
+)
+from safety_case_mgmt_backend_app.models.safety_case_comment_model import (
+    SafetyCaseCommentModel,
+)
 from safety_case_mgmt_backend_app.models.safety_case_model import SafetyCaseModel
 
 from safety_case_mgmt_backend_app.models.user_setting_model import UserSettingModel
@@ -22,6 +28,8 @@ __all__ = [
     "GsnModularDialecticModel",
     "GsnRelationshipModel",
     "ProjectModel",
+    "SafetyCaseLayoutModel",
+    "SafetyCaseCommentModel",
     "SafetyCaseLevelModel",
     "SafetyCaseModel",
     "UserSettingModel",

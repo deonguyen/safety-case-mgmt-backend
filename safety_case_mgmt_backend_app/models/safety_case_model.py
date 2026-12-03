@@ -22,9 +22,9 @@ class SafetyCaseModel(AuditBaseModel):
     name = models.CharField(max_length=255)
     owner = models.ForeignKey(
         User,
-        related_name="safety_case_owner_x_user_id",
+        related_name="safety_case_owner_id_x_user_id",
         on_delete=models.DO_NOTHING,
-        db_column="owner_user_id",
+        db_column="owner_id",
         null=True,
         blank=True,
     )
