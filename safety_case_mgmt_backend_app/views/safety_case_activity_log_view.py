@@ -23,6 +23,8 @@ class SafetyCaseActivityLogViewSet(viewsets.ModelViewSet):
     serializer_class = SafetyCaseActivityLogSerializer
     pagination_class = StandardResultsSetPagination
     permission_classes = [permissions.IsAuthenticated]
+    filter_backends = [django_filters.rest_framework.DjangoFilterBackend]
+    filterset_fields = ["created_by", "modified_by"]
 
     def perform_create(self, serializer):
         user = self.request.user if self.request.user.is_authenticated else None

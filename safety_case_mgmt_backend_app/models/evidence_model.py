@@ -30,6 +30,6 @@ class EvidenceModel(AuditBaseModel):
     version = models.CharField(max_length=255, blank=True, null=True)
 
     class Meta:
-        db_table = "safety_case"
-        verbose_name_plural = "Safety Cases"
-        verbose_name = "Safety Case"
+        db_table = "evidence"
+        verbose_name_plural = "Evidences"
+        verbose_name = "Evidence"

@@ -27,7 +27,9 @@ class GoalCriteriaViewSet(viewsets.ModelViewSet):
     filterset_fields = ["owner_id", "safety_case_id"]
 
     def perform_create(self, serializer):
-        serializer.save(created_by=self.request.user, modified_by=self.request.user)
+        user = self.request.user if self.request.user.is_authenticated else None
+        serializer.save(created_by=user, modified_by=user)
 
     def perform_update(self, serializer):
-        serializer.save(modified_by=self.request.user)
+        user = self.request.user if self.request.user.is_authenticated else None
+        serializer.save(modified_by=user)

@@ -11,6 +11,6 @@ class GsnClaimArgumentEvidenceModel(AuditBaseModel):
     description = models.TextField(blank=True, null=True)
 
     class Meta:
-        db_table = "gsn_relationship"
-        verbose_name_plural = "GSN Relationships"
-        verbose_name = "GSN Relationship"
+        db_table = "gsn_claim_argument_evidence"
+        verbose_name_plural = "GSN Claim Argument Evidences"
+        verbose_name = "GSN Claim Argument Evidence"
