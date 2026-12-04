@@ -20,7 +20,7 @@ class SafetyCaseViewSet(viewsets.ModelViewSet):
     API endpoint that allows safety cases to be viewed or edited.
     """
 
-    queryset = SafetyCaseModel.objects.select_related("owner", "level", "type").all()
+    queryset = SafetyCaseModel.objects.select_related("owner", "level", "type", "status").all()
     serializer_class = SafetyCaseSerializer
     pagination_class = StandardResultsSetPagination
     permission_classes = [permissions.IsAuthenticated]
@@ -61,7 +61,7 @@ class SafetyCaseViewSet(viewsets.ModelViewSet):
 
         mutable_data = request.data.copy()
 
-        for field in ["owner", "level", "type"]:
+        for field in ["owner", "level", "type", "status"]:
             field_id = f"{field}_id"
             if field_id in mutable_data:
                 mutable_data[field] = mutable_data.get(field_id)

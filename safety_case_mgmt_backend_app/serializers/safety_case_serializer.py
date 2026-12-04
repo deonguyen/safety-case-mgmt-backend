@@ -4,6 +4,9 @@ from safety_case_mgmt_backend_app.models.gsn_element_model import GsnElementMode
 from safety_case_mgmt_backend_app.models.safety_case_level_model import (
     SafetyCaseLevelModel,
 )
+from safety_case_mgmt_backend_app.models.safety_case_status_model import (
+    SafetyCaseStatusModel,
+)
 from safety_case_mgmt_backend_app.models.safety_case_model import SafetyCaseModel
 from safety_case_mgmt_backend_app.services.azure_auth_middleware import User
 
@@ -46,6 +49,13 @@ class SafetyCaseSerializer(serializers.ModelSerializer):
     # parent_id = serializers.ReadOnlyField(source="parent.id")
     # parent_name = serializers.ReadOnlyField(source="parent.name")
     # parent_code = serializers.ReadOnlyField(source="parent.code")
+
+    status_id = serializers.PrimaryKeyRelatedField(
+        queryset=SafetyCaseStatusModel.objects.all(),
+        source="status",
+        allow_null=True,
+        required=False,
+    )
 
     class Meta:
         """Meta class for SafetyCaseSerializer."""

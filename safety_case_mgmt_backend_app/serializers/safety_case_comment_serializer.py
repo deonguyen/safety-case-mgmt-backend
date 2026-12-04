@@ -1,5 +1,6 @@
 from rest_framework import serializers
 
+from safety_case_mgmt_backend_app.models.comment_type_model import CommentTypeModel
 from safety_case_mgmt_backend_app.models.safety_case_comment_model import (
     SafetyCaseCommentModel,
 )
@@ -11,6 +12,9 @@ class SafetyCaseCommentSerializer(serializers.ModelSerializer):
 
     safety_case_id = serializers.PrimaryKeyRelatedField(
         queryset=SafetyCaseModel.objects.all(), source="safety_case"
+    )
+    type_id = serializers.PrimaryKeyRelatedField(
+        queryset=CommentTypeModel.objects.all(), source="type"
     )
 
     class Meta:

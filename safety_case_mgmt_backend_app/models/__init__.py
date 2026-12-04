@@ -1,3 +1,7 @@
+from safety_case_mgmt_backend_app.models.comment_type_model import CommentTypeModel
+from safety_case_mgmt_backend_app.models.gsn_claim_argument_evidence_model import (
+    GsnClaimArgumentEvidenceModel,
+)
 from safety_case_mgmt_backend_app.models.gsn_decorator_modifier_model import (
     GsnDecoratorModifierModel,
 )
@@ -43,6 +47,8 @@ from safety_case_mgmt_backend_app.models.safety_case_status_model import (
 from safety_case_mgmt_backend_app.models.user_setting_model import UserSettingModel
 
 __all__ = [
+    "CommentTypeModel",
+    "GsnClaimArgumentEvidenceModel",
     "GsnDecoratorModifierModel",
     "GsnElementModel",
     "GsnModularDialecticModel",
