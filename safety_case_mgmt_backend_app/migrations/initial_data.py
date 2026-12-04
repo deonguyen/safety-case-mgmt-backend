@@ -102,6 +102,20 @@ GSN_CLAIM_ARGUMENT_EVIDENCE = [
     },
 ]
 
+SAFETY_CASE_STATUSES = [
+    {"code": "BLOCKED", "name": "BLOCKED"},
+    {"code": "DEFEATED", "name": "DEFEATED"},
+    {"code": "UNDEVELOPED", "name": "UNDEVELOPED"},
+    {"code": "VERIFIED", "name": "VERIFIED"},
+    {"code": "READY_FOR_VERIFICATION", "name": "Ready for Verification"},
+]
+
+COMMENT_TYPES = [
+    {"code": "BLOCK", "name": "BLOCK"},
+    {"code": "DEFEAT", "name": "DEFEAT"},
+    {"code": "QUESTION", "name": "QUESTION"},
+    {"code": "SUGGESTION", "name": "SUGGESTION"},
+]
 
 def _get_model(apps, model_name):
     """Retrieve model from historical migration apps or fallback to global apps."""
@@ -125,6 +139,8 @@ def create_initial_data(apps, schema_editor):
     GsnModularDialecticModel = _get_model(apps, "GsnModularDialecticModel")
     SafetyCaseLevelModel = _get_model(apps, "SafetyCaseLevelModel")
     GsnClaimArgumentEvidenceModel = _get_model(apps, "GsnClaimArgumentEvidenceModel")
+    SafetyCaseStatusModel = _get_model(apps, "SafetyCaseStatusModel")
+    CommentTypeModel = _get_model(apps, "CommentTypeModel")
     
     # 1. Create Users
     username = os.environ.get("DJANGO_SUPERUSER_USERNAME", "admin")
@@ -233,6 +249,36 @@ def create_initial_data(apps, schema_editor):
                 },
             )
 
+    # 9. Create Safety Case Statuses
+    if SafetyCaseStatusModel:
+        field_names = [f.name for f in SafetyCaseStatusModel._meta.fields]
+        for item in SAFETY_CASE_STATUSES:
+            defaults = {"name": item["name"]}
+            if owner:
+                if "created_by" in field_names:
+                    defaults["created_by"] = owner
+                if "modified_by" in field_names:
+                    defaults["modified_by"] = owner
+            SafetyCaseStatusModel.objects.update_or_create(
+                code=item["code"],
+                defaults=defaults,
+            )
+
+    # 10. Create Comment Types
+    if CommentTypeModel:
+        field_names = [f.name for f in CommentTypeModel._meta.fields]
+        for item in COMMENT_TYPES:
+            defaults = {"name": item["name"]}
+            if owner:
+                if "created_by" in field_names:
+                    defaults["created_by"] = owner
+                if "modified_by" in field_names:
+                    defaults["modified_by"] = owner
+            CommentTypeModel.objects.update_or_create(
+                code=item["code"],
+                defaults=defaults,
+            )
+
 
 def remove_initial_data(apps, schema_editor):
     """Rollback initial data creation."""
@@ -244,6 +290,8 @@ def remove_initial_data(apps, schema_editor):
     GsnModularDialecticModel = _get_model(apps, "GsnModularDialecticModel")
     SafetyCaseLevelModel = _get_model(apps, "SafetyCaseLevelModel")
     GsnClaimArgumentEvidenceModel = _get_model(apps, "GsnClaimArgumentEvidenceModel")
+    SafetyCaseStatusModel = _get_model(apps, "SafetyCaseStatusModel")
+    CommentTypeModel = _get_model(apps, "CommentTypeModel")
 
     # 1. Remove initial Project
     ProjectModel.objects.filter(code="PROJ-001").delete()
@@ -281,6 +329,16 @@ def remove_initial_data(apps, schema_editor):
     if GsnClaimArgumentEvidenceModel:
         cae_types = [item["type"] for item in GSN_CLAIM_ARGUMENT_EVIDENCE]
         GsnClaimArgumentEvidenceModel.objects.filter(type__in=cae_types).delete()
+
+    # 9. Remove initial Safety Case Statuses
+    if SafetyCaseStatusModel:
+        status_codes = [item["code"] for item in SAFETY_CASE_STATUSES]
+        SafetyCaseStatusModel.objects.filter(code__in=status_codes).delete()
+
+    # 10. Remove initial Comment Types
+    if CommentTypeModel:
+        type_codes = [item["code"] for item in COMMENT_TYPES]
+        CommentTypeModel.objects.filter(code__in=type_codes).delete()
 
 
 class Migration(migrations.Migration):

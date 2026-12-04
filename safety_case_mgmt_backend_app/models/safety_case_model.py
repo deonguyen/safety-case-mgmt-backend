@@ -4,6 +4,7 @@ from safety_case_mgmt_backend_app.models.gsn_element_model import GsnElementMode
 from safety_case_mgmt_backend_app.models.safety_case_level_model import (
     SafetyCaseLevelModel,
 )
+from safety_case_mgmt_backend_app.models.safety_case_status_model import SafetyCaseStatusModel
 from .base_model import AuditBaseModel
 
 
@@ -37,7 +38,14 @@ class SafetyCaseModel(AuditBaseModel):
         blank=True,
     )
     statement = models.TextField(blank=True)
-    status = models.CharField(max_length=255, blank=True, null=True)
+    status = models.ForeignKey(
+        SafetyCaseStatusModel,
+        related_name="safety_case_status_id_x_status_id",
+        on_delete=models.DO_NOTHING,
+        db_column="status_id",
+        null=True,
+        blank=True,
+    )
     type = models.ForeignKey(
         GsnElementModel,
         related_name="safety_case_type_id_x_type_id",
