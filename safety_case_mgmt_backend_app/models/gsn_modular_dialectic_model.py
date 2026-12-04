@@ -10,9 +10,6 @@ class GsnModularDialecticModel(AuditBaseModel):
     shape = models.CharField(max_length=255)
     description = models.TextField(blank=True, null=True)
 
-    def __str__(self):
-        return self.type
-
     class Meta:
         db_table = "gsn_modular_dialectic"
         verbose_name_plural = "GSN Modulars and Dialectics"

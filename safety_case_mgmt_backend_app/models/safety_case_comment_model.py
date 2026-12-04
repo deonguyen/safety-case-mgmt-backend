@@ -22,9 +22,6 @@ class SafetyCaseCommentModel(AuditBaseModel):
         db_column="type_id",
     )
 
-    def __str__(self):
-        return self.comment
-
     class Meta:
         db_table = "safety_case_comment"
         verbose_name_plural = "Safety Case Comments"

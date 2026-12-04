@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 
+
 class AuditBaseModel(models.Model):
     """
     An abstract base class model that provides audit fields:

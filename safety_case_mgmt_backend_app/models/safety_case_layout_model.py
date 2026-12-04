@@ -19,9 +19,6 @@ class SafetyCaseLayoutModel(AuditBaseModel):
         db_column="user_id",
     )
 
-    def __str__(self):
-        return self.name
-
     class Meta:
         db_table = "safety_case_layout"
         verbose_name_plural = "Safety Case Layouts"

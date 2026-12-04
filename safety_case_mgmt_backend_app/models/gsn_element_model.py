@@ -10,9 +10,6 @@ class GsnElementModel(AuditBaseModel):
     shape = models.CharField(max_length=255)
     description = models.TextField(blank=True, null=True)
 
-    def __str__(self):
-        return self.type
-
     class Meta:
         db_table = "gsn_element"
         verbose_name_plural = "GSN Elements"

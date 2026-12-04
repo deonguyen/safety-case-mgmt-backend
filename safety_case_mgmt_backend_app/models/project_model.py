@@ -16,9 +16,6 @@ class ProjectModel(AuditBaseModel):
         db_column="owner_id",
     )
 
-    def __str__(self):
-        return self.code
-
     class Meta:
         db_table = "project"
         verbose_name_plural = "Projects"

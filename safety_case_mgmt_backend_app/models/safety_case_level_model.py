@@ -9,9 +9,6 @@ class SafetyCaseLevelModel(AuditBaseModel):
     description = models.TextField(blank=True)
     name = models.CharField(max_length=255)
 
-    def __str__(self):
-        return self.code
-
     class Meta:
         db_table = "safety_case_level"
         verbose_name_plural = "Safety Case Levels"

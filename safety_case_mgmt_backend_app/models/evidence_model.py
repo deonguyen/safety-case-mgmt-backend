@@ -17,7 +17,7 @@ class EvidenceModel(AuditBaseModel):
         GoalCriteriaModel,
         related_name="evidence_goal_criteria_id_x_goal_criteria_id",
         on_delete=models.DO_NOTHING,
-        db_column="goal_criteria_id"
+        db_column="goal_criteria_id",
     )
     owner = models.ForeignKey(
         User,

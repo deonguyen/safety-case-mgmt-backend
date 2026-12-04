@@ -4,7 +4,9 @@ from safety_case_mgmt_backend_app.models.gsn_element_model import GsnElementMode
 from safety_case_mgmt_backend_app.models.safety_case_level_model import (
     SafetyCaseLevelModel,
 )
-from safety_case_mgmt_backend_app.models.safety_case_status_model import SafetyCaseStatusModel
+from safety_case_mgmt_backend_app.models.safety_case_status_model import (
+    SafetyCaseStatusModel,
+)
 from .base_model import AuditBaseModel
 
 
@@ -54,9 +56,6 @@ class SafetyCaseModel(AuditBaseModel):
         null=True,
         blank=True,
     )
-
-    def __str__(self):
-        return self.code
 
     class Meta:
         db_table = "safety_case"

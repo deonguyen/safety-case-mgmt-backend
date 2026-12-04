@@ -11,7 +11,6 @@ from .base_model import AuditBaseModel
 class SafetyCaseCommentSnapshotModel(AuditBaseModel):
     """Represents a comment on a safety case."""
 
-    
     class Meta:
         db_table = "safety_case_comment_snapshot"
         verbose_name_plural = "Safety Case Comment Snapshots"

@@ -27,9 +27,6 @@ class GoalCriteriaModel(AuditBaseModel):
         db_column="safety_case_id",
     )
 
-    def __str__(self):
-        return self.code
-
     class Meta:
         db_table = "safety_case"
         verbose_name_plural = "Safety Cases"

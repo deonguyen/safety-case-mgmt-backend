@@ -4,16 +4,29 @@ from safety_case_mgmt_backend_app.models.gsn_element_model import GsnElementMode
 from safety_case_mgmt_backend_app.models.safety_case_level_model import (
     SafetyCaseLevelModel,
 )
+from safety_case_mgmt_backend_app.models.safety_case_snapshot_model import (
+    SafetyCaseSnapshotModel,
+)
 from .base_model import AuditBaseModel
 
 
 class SafetyCaseLayoutSnapshotModel(AuditBaseModel):
     """Represents a layout snapshot for a safety case."""
 
-    
-
-    def __str__(self):
-        return self.name
+    layout = models.JSONField()
+    name = models.CharField(max_length=255, unique=True)
+    user = models.ForeignKey(
+        User,
+        related_name="safety_case_layout_snapshot_user_id_x_user_id",
+        on_delete=models.DO_NOTHING,
+        db_column="user_id",
+    )
+    safety_case_snapshot = models.ForeignKey(
+        SafetyCaseSnapshotModel,
+        related_name="safety_case_layout_snapshot_safety_case_snapshot_id_x_safety_case_snapshot_id",
+        on_delete=models.DO_NOTHING,
+        db_column="safety_case_snapshot_id",
+    )
 
     class Meta:
         db_table = "safety_case_layout_snapshot"

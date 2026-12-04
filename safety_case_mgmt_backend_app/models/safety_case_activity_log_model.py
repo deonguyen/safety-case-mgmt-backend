@@ -9,10 +9,6 @@ from .base_model import AuditBaseModel
 
 class SafetyCaseActivityLogModel(AuditBaseModel):
     """Represents an activity log for a safety case."""
-   
-
-    def __str__(self):
-        return self.code
 
     class Meta:
         db_table = "safety_case_activity_log"
