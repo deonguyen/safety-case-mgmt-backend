@@ -34,6 +34,7 @@ class SafetyCaseViewSet(viewsets.ModelViewSet):
         "owner",
         "parent_id",
         "parent",
+        "status_id",
         "status",
         "type_id",
         "type",

@@ -1,4 +1,8 @@
 from safety_case_mgmt_backend_app.models.comment_type_model import CommentTypeModel
+from safety_case_mgmt_backend_app.models.evidence_model import EvidenceModel
+from safety_case_mgmt_backend_app.models.goal_criteria_model import (
+    GoalCriteriaModel,
+)
 from safety_case_mgmt_backend_app.models.gsn_claim_argument_evidence_model import (
     GsnClaimArgumentEvidenceModel,
 )
@@ -48,6 +52,8 @@ from safety_case_mgmt_backend_app.models.user_setting_model import UserSettingMo
 
 __all__ = [
     "CommentTypeModel",
+    "EvidenceModel",
+    "GoalCriteriaModel",
     "GsnClaimArgumentEvidenceModel",
     "GsnDecoratorModifierModel",
     "GsnElementModel",
