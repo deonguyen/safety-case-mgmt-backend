@@ -56,6 +56,7 @@ class SafetyCaseSerializer(serializers.ModelSerializer):
         allow_null=True,
         required=False,
     )
+    status_code=serializers.ReadOnlyField(source="status.code")
 
     class Meta:
         """Meta class for SafetyCaseSerializer."""
