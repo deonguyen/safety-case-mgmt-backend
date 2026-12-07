@@ -1,0 +1,20 @@
+from django.contrib.auth.models import User
+from rest_framework import serializers
+
+from safety_case_mgmt_backend_app.models.safety_case_layout_model import (
+    SafetyCaseLayoutModel,
+)
+
+
+class SafetyCaseLayoutSerializer(serializers.ModelSerializer):
+    """Serializer for the SafetyCaseLayout model."""
+
+    user_id = serializers.PrimaryKeyRelatedField(
+        queryset=User.objects.all(), source="user"
+    )
+
+    class Meta:
+        """Meta class for SafetyCaseLayoutSerializer."""
+
+        model = SafetyCaseLayoutModel
+        fields = "__all__"

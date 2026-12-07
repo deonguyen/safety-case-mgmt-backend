@@ -1,1 +1,0 @@
-# safety-case-mgmt-backend

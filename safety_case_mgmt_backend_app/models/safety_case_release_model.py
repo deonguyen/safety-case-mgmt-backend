@@ -1,0 +1,16 @@
+from django.db import models
+from django.contrib.auth.models import User
+from safety_case_mgmt_backend_app.models.gsn_element_model import GsnElementModel
+from safety_case_mgmt_backend_app.models.safety_case_level_model import (
+    SafetyCaseLevelModel,
+)
+from .base_model import AuditBaseModel
+
+
+class SafetyCaseReleaseModel(AuditBaseModel):
+    """Represents a release of a safety case."""
+
+    class Meta:
+        db_table = "safety_case_release"
+        verbose_name_plural = "Safety Case Releases"
+        verbose_name = "Safety Case Release"
