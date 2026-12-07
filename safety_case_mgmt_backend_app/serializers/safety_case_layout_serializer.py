@@ -1,6 +1,7 @@
 from django.contrib.auth.models import User
 from rest_framework import serializers
 
+from safety_case_mgmt_backend_app.models.project_model import ProjectModel
 from safety_case_mgmt_backend_app.models.safety_case_layout_model import (
     SafetyCaseLayoutModel,
 )
@@ -11,6 +12,10 @@ class SafetyCaseLayoutSerializer(serializers.ModelSerializer):
 
     user_id = serializers.PrimaryKeyRelatedField(
         queryset=User.objects.all(), source="user"
+    )
+
+    project_id = serializers.PrimaryKeyRelatedField(
+        queryset=ProjectModel.objects.all(), source="project"
     )
 
     class Meta:

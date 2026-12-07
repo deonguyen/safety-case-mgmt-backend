@@ -24,11 +24,3 @@ class SafetyCaseLayoutViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticated]
     filter_backends = [django_filters.rest_framework.DjangoFilterBackend]
     filterset_fields = ["name", "user_id"]
-
-    def perform_create(self, serializer):
-        user = self.request.user if self.request.user.is_authenticated else None
-        serializer.save(created_by=user, modified_by=user)
-
-    def perform_update(self, serializer):
-        user = self.request.user if self.request.user.is_authenticated else None
-        serializer.save(modified_by=user)

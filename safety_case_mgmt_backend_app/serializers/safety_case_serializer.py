@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from safety_case_mgmt_backend_app.models.gsn_element_model import GsnElementModel
+from safety_case_mgmt_backend_app.models.project_model import ProjectModel
 from safety_case_mgmt_backend_app.models.safety_case_level_model import (
     SafetyCaseLevelModel,
 )
@@ -46,6 +47,10 @@ class SafetyCaseSerializer(serializers.ModelSerializer):
         required=False,
     )
 
+    project_id = serializers.PrimaryKeyRelatedField(
+        queryset=ProjectModel.objects.all(), source="project"
+    )
+
     # parent_id = serializers.ReadOnlyField(source="parent.id")
     # parent_name = serializers.ReadOnlyField(source="parent.name")
     # parent_code = serializers.ReadOnlyField(source="parent.code")
@@ -56,7 +61,7 @@ class SafetyCaseSerializer(serializers.ModelSerializer):
         allow_null=True,
         required=False,
     )
-    status_code=serializers.ReadOnlyField(source="status.code")
+    status_code = serializers.ReadOnlyField(source="status.code")
 
     class Meta:
         """Meta class for SafetyCaseSerializer."""

@@ -11,6 +11,24 @@ from .base_model import AuditBaseModel
 class SafetyCaseReportModel(AuditBaseModel):
     """Represents a report for a safety case."""
 
+    title = models.CharField(max_length=255)
+    description = models.TextField(blank=True)
+    reporter = models.ForeignKey(
+        User,
+        related_name="safety_case_report_reporter_id_x_user_id",
+        on_delete=models.DO_NOTHING,
+        db_column="reporter_id",
+        null=True,
+        blank=True,
+    )
+    reviewer = models.ForeignKey(
+        User,
+        related_name="safety_case_report_reviewer_id_x_user_id",
+        on_delete=models.DO_NOTHING,
+        db_column="reviewer_id",
+        null=True,
+        blank=True,
+    )
     project = models.ForeignKey(
         ProjectModel,
         related_name="safety_case_report_project_id_x_project_id",
@@ -19,6 +37,7 @@ class SafetyCaseReportModel(AuditBaseModel):
         null=True,
         blank=True,
     )
+    version = models.CharField(max_length=50, blank=True)
 
     class Meta:
         db_table = "safety_case_report"
