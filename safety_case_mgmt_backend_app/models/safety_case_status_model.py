@@ -7,8 +7,9 @@ class SafetyCaseStatusModel(AuditBaseModel):
     """Represents a category created by a user."""
 
     code = models.CharField(max_length=255, unique=True)
+    description = models.TextField(blank=True)
     name = models.CharField(max_length=255)
-
+    
     class Meta:
         db_table = "safety_case_status"
         verbose_name_plural = "Safety Case Statuses"

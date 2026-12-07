@@ -1,5 +1,6 @@
 from django.db import models
 from safety_case_mgmt_backend_app.models.comment_type_model import CommentTypeModel
+from safety_case_mgmt_backend_app.models.project_model import ProjectModel
 from safety_case_mgmt_backend_app.models.safety_case_model import SafetyCaseModel
 from .base_model import AuditBaseModel
 
@@ -9,6 +10,14 @@ class SafetyCaseCommentModel(AuditBaseModel):
 
     comment = models.TextField()
     is_resolved = models.BooleanField(default=False)
+    project = models.ForeignKey(
+        ProjectModel,
+        related_name="safety_case_comment_project_id_x_project_id",
+        on_delete=models.DO_NOTHING,
+        db_column="project_id",
+        null=True,
+        blank=True,
+    )
     safety_case = models.ForeignKey(
         SafetyCaseModel,
         related_name="safety_case_comment_safety_case_id_x_safety_case_id",
