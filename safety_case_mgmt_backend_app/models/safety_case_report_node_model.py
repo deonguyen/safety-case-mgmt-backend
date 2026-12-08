@@ -32,8 +32,8 @@ class SafetyCaseReportNodeModel(AuditBaseModel):
         null=True,
         blank=True,
     )
-    safety_case_report_parent = models.ForeignKey(
-        SafetyCaseReportModel,
+    parent = models.ForeignKey(
+        "self",
         related_name="safety_case_report_node_parent_id_x_parent_id",
         on_delete=models.DO_NOTHING,
         db_column="parent_id",
