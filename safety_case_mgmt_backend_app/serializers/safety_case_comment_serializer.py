@@ -16,6 +16,9 @@ class SafetyCaseCommentSerializer(serializers.ModelSerializer):
     type_id = serializers.PrimaryKeyRelatedField(
         queryset=CommentTypeModel.objects.all(), source="type"
     )
+    project_id = serializers.PrimaryKeyRelatedField(
+        queryset=SafetyCaseModel.objects.all(), source="project"
+    )
 
     class Meta:
         """Meta class for SafetyCaseCommentSerializer."""

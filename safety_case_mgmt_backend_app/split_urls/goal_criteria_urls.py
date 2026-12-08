@@ -6,7 +6,7 @@ from safety_case_mgmt_backend_app.views.goal_criteria_view import (
 
 router = DefaultRouter()
 router.register(
-    r"goal-criteria", GoalCriteriaViewSet, basename="goal-criteria"
+    r"goalcriteria", GoalCriteriaViewSet, basename="goal-criteria"
 )
 
 urlpatterns = router.urls
