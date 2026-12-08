@@ -22,9 +22,22 @@ class SafetyCaseReportSerializer(serializers.ModelSerializer):
         required=False,
         allow_null=True,
     )
+    reviewer_email = serializers.ReadOnlyField(source="reviewer.email")
     project_id = serializers.PrimaryKeyRelatedField(
         queryset=ProjectModel.objects.all(),
         source="project",
+        required=False,
+        allow_null=True,
+    )
+    created_by_id= serializers.PrimaryKeyRelatedField(
+        queryset=User.objects.all(),
+        source="created_by",
+        required=False,
+        allow_null=True,
+    )
+    modified_by_id =serializers.PrimaryKeyRelatedField(
+        queryset=User.objects.all(),
+        source="modified_by",
         required=False,
         allow_null=True,
     )
