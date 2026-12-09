@@ -13,14 +13,9 @@ from safety_case_mgmt_backend_app.models.safety_case_report_model import (
 class SafetyCaseReportLayoutSerializer(serializers.ModelSerializer):
     """Serializer for the SafetyCaseReportLayout model."""
 
-    user_id = serializers.PrimaryKeyRelatedField(
-        queryset=User.objects.all(), source="user"
-    )
     project_id = serializers.PrimaryKeyRelatedField(
         queryset=ProjectModel.objects.all(),
         source="project",
-        required=False,
-        allow_null=True,
     )
     safety_case_report_id = serializers.PrimaryKeyRelatedField(
         queryset=SafetyCaseReportModel.objects.all(), source="safety_case_report"

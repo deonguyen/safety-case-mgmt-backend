@@ -13,7 +13,6 @@ class SafetyCaseLayoutSerializer(serializers.ModelSerializer):
     user_id = serializers.PrimaryKeyRelatedField(
         queryset=User.objects.all(), source="user"
     )
-
     project_id = serializers.PrimaryKeyRelatedField(
         queryset=ProjectModel.objects.all(), source="project"
     )

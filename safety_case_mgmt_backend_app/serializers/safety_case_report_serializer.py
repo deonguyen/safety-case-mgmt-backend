@@ -12,42 +12,32 @@ from safety_case_mgmt_backend_app.models.safety_case_report_status_model import 
 class SafetyCaseReportSerializer(serializers.ModelSerializer):
     """Serializer for the SafetyCaseReport model."""
 
+    created_by_id = serializers.PrimaryKeyRelatedField(
+        queryset=User.objects.all(),
+        source="created_by",
+    )
+    modified_by_id = serializers.PrimaryKeyRelatedField(
+        queryset=User.objects.all(),
+        source="modified_by",
+    )
+    project_id = serializers.PrimaryKeyRelatedField(
+        queryset=ProjectModel.objects.all(),
+        source="project",
+    )
     reporter_id = serializers.PrimaryKeyRelatedField(
         queryset=User.objects.all(),
         source="reporter",
-        required=False,
-        allow_null=True,
     )
+    reviewer_email = serializers.ReadOnlyField(source="reviewer.email")
     reviewer_id = serializers.PrimaryKeyRelatedField(
         queryset=User.objects.all(),
         source="reviewer",
         required=False,
         allow_null=True,
     )
-    reviewer_email = serializers.ReadOnlyField(source="reviewer.email")
-    project_id = serializers.PrimaryKeyRelatedField(
-        queryset=ProjectModel.objects.all(),
-        source="project",
-        required=False,
-        allow_null=True,
-    )
-    created_by_id= serializers.PrimaryKeyRelatedField(
-        queryset=User.objects.all(),
-        source="created_by",
-        required=False,
-        allow_null=True,
-    )
-    modified_by_id =serializers.PrimaryKeyRelatedField(
-        queryset=User.objects.all(),
-        source="modified_by",
-        required=False,
-        allow_null=True,
-    )
     status_id = serializers.PrimaryKeyRelatedField(
         queryset=SafetyCaseReportStatusModel.objects.all(),
         source="status",
-        required=False,
-        allow_null=True,
     )
 
 
