@@ -4,7 +4,7 @@ from safety_case_mgmt_backend_app.models.project_model import ProjectModel
 from safety_case_mgmt_backend_app.models.safety_case_release_model import (
     SafetyCaseReleaseModel,
 )
-from .base_model import AuditBaseModel
+from .audit_base_model import AuditBaseModel
 
 
 class SafetyCaseReleaseLayoutModel(AuditBaseModel):

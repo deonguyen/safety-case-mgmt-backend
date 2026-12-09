@@ -5,7 +5,7 @@ from safety_case_mgmt_backend_app.models.gsn_element_model import GsnElementMode
 from safety_case_mgmt_backend_app.models.safety_case_level_model import (
     SafetyCaseLevelModel,
 )
-from .base_model import AuditBaseModel
+from .audit_base_model import AuditBaseModel
 
 
 class EvidenceModel(AuditBaseModel):

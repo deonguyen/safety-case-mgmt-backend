@@ -1,5 +1,5 @@
 from django.db import models
-from .base_model import AuditBaseModel
+from .audit_base_model import AuditBaseModel
 
 
 class SafetyCaseLevelModel(AuditBaseModel):

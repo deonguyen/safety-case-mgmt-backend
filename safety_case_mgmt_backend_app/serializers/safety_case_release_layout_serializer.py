@@ -1,11 +1,12 @@
-from rest_framework import serializers
-
 from safety_case_mgmt_backend_app.models.safety_case_release_layout_model import (
     SafetyCaseReleaseLayoutModel,
 )
+from safety_case_mgmt_backend_app.serializers.audit_base_serializer import (
+    AuditBaseSerializer,
+)
 
 
-class SafetyCaseReleaseLayoutSerializer(serializers.ModelSerializer):
+class SafetyCaseReleaseLayoutSerializer(AuditBaseSerializer):
     """Serializer for the SafetyCaseReleaseLayout model."""
 
     class Meta:

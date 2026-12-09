@@ -9,10 +9,13 @@ from safety_case_mgmt_backend_app.models.safety_case_report_node_model import (
     SafetyCaseReportNodeModel,
 )
 from safety_case_mgmt_backend_app.models.safety_case_status_model import SafetyCaseStatusModel
+from safety_case_mgmt_backend_app.serializers.audit_base_serializer import (
+    AuditBaseSerializer,
+)
 from safety_case_mgmt_backend_app.services.azure_auth_middleware import User
 
 
-class SafetyCaseReportNodeSerializer(serializers.ModelSerializer):
+class SafetyCaseReportNodeSerializer(AuditBaseSerializer):
     """Serializer for the SafetyCaseReportNode model."""
     level_id = serializers.PrimaryKeyRelatedField(
         queryset=SafetyCaseLevelModel.objects.all(), source="level"

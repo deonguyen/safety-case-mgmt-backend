@@ -6,9 +6,12 @@ from safety_case_mgmt_backend_app.models.safety_case_comment_model import (
     SafetyCaseCommentModel,
 )
 from safety_case_mgmt_backend_app.models.safety_case_model import SafetyCaseModel
+from safety_case_mgmt_backend_app.serializers.audit_base_serializer import (
+    AuditBaseSerializer,
+)
 
 
-class SafetyCaseCommentSerializer(serializers.ModelSerializer):
+class SafetyCaseCommentSerializer(AuditBaseSerializer):
     """Serializer for the SafetyCaseComment model."""
 
     project_id = serializers.PrimaryKeyRelatedField(
@@ -21,6 +24,8 @@ class SafetyCaseCommentSerializer(serializers.ModelSerializer):
     type_id = serializers.PrimaryKeyRelatedField(
         queryset=CommentTypeModel.objects.all(), source="type"
     )
+    type_code = serializers.ReadOnlyField(source="type.code")
+
 
     class Meta:
         """Meta class for SafetyCaseCommentSerializer."""

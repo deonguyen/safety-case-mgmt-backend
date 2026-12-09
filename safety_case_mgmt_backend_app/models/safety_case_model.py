@@ -8,7 +8,7 @@ from safety_case_mgmt_backend_app.models.safety_case_level_model import (
 from safety_case_mgmt_backend_app.models.safety_case_status_model import (
     SafetyCaseStatusModel,
 )
-from .base_model import AuditBaseModel
+from .audit_base_model import AuditBaseModel
 
 
 class SafetyCaseModel(AuditBaseModel):

@@ -7,19 +7,14 @@ from safety_case_mgmt_backend_app.models.safety_case_report_model import (
 from safety_case_mgmt_backend_app.models.safety_case_report_status_model import (
     SafetyCaseReportStatusModel,
 )
+from safety_case_mgmt_backend_app.serializers.audit_base_serializer import (
+    AuditBaseSerializer,
+)
 
 
-class SafetyCaseReportSerializer(serializers.ModelSerializer):
+class SafetyCaseReportSerializer(AuditBaseSerializer):
     """Serializer for the SafetyCaseReport model."""
 
-    created_by_id = serializers.PrimaryKeyRelatedField(
-        queryset=User.objects.all(),
-        source="created_by",
-    )
-    modified_by_id = serializers.PrimaryKeyRelatedField(
-        queryset=User.objects.all(),
-        source="modified_by",
-    )
     project_id = serializers.PrimaryKeyRelatedField(
         queryset=ProjectModel.objects.all(),
         source="project",

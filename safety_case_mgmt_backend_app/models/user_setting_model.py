@@ -1,7 +1,7 @@
 from django.contrib.auth.models import User
 from django.db import models
 from safety_case_mgmt_backend_app.models.project_model import ProjectModel
-from .base_model import AuditBaseModel
+from .audit_base_model import AuditBaseModel
 
 
 class UserSettingModel(AuditBaseModel):

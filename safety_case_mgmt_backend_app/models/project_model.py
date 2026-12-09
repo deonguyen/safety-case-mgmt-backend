@@ -1,6 +1,6 @@
 from django.contrib.auth.models import User
 from django.db import models
-from .base_model import AuditBaseModel
+from .audit_base_model import AuditBaseModel
 
 
 class ProjectModel(AuditBaseModel):

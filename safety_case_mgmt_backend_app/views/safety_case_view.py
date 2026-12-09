@@ -46,9 +46,10 @@ class SafetyCaseViewSet(viewsets.ModelViewSet):
         try:
             mutable_data = request.data.copy()
 
-            # for field in ["owner_id", "level_id", "type_id"]:
-            #     if field in mutable_data:
-            #         mutable_data[field] = mutable_data.get(field)
+            for field in ["level", "owner", "project", "parent", "type", "status"]:
+                field_id = f"{field}_id"
+                if field_id in mutable_data:
+                    mutable_data[field] = mutable_data.get(field_id)
 
             serializer = self.get_serializer(data=mutable_data)
             serializer.is_valid(raise_exception=True)
@@ -65,7 +66,7 @@ class SafetyCaseViewSet(viewsets.ModelViewSet):
 
             mutable_data = request.data.copy()
 
-            for field in ["owner", "level", "type", "status"]:
+            for field in ["level", "owner", "project", "parent", "type", "status"]:
                 field_id = f"{field}_id"
                 if field_id in mutable_data:
                     mutable_data[field] = mutable_data.get(field_id)
