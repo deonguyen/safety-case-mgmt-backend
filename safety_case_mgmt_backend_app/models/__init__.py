@@ -26,14 +26,8 @@ from safety_case_mgmt_backend_app.models.safety_case_change_log_model import (
 from safety_case_mgmt_backend_app.models.safety_case_comment_model import (
     SafetyCaseCommentModel,
 )
-from safety_case_mgmt_backend_app.models.safety_case_comment_snapshot_model import (
-    SafetyCaseCommentSnapshotModel,
-)
 from safety_case_mgmt_backend_app.models.safety_case_layout_model import (
     SafetyCaseLayoutModel,
-)
-from safety_case_mgmt_backend_app.models.safety_case_layout_snapshot_model import (
-    SafetyCaseLayoutSnapshotModel,
 )
 from safety_case_mgmt_backend_app.models.safety_case_level_model import (
     SafetyCaseLevelModel,
@@ -41,9 +35,6 @@ from safety_case_mgmt_backend_app.models.safety_case_level_model import (
 from safety_case_mgmt_backend_app.models.safety_case_model import SafetyCaseModel
 from safety_case_mgmt_backend_app.models.safety_case_release_model import (
     SafetyCaseReleaseModel,
-)
-from safety_case_mgmt_backend_app.models.safety_case_snapshot_model import (
-    SafetyCaseSnapshotModel,
 )
 from safety_case_mgmt_backend_app.models.safety_case_status_model import (
     SafetyCaseStatusModel,
@@ -63,13 +54,10 @@ __all__ = [
     "SafetyCaseActivityLogModel",
     "SafetyCaseChangeLogModel",
     "SafetyCaseCommentModel",
-    "SafetyCaseCommentSnapshotModel",
     "SafetyCaseLayoutModel",
-    "SafetyCaseLayoutSnapshotModel",
     "SafetyCaseLevelModel",
     "SafetyCaseModel",
     "SafetyCaseReleaseModel",
-    "SafetyCaseSnapshotModel",
     "SafetyCaseStatusModel",
     "UserSettingModel",
 ]
