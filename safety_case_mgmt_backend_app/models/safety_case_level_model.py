@@ -6,7 +6,7 @@ class SafetyCaseLevelModel(AuditBaseModel):
     """Represents a safety case level created by a user."""
 
     code = models.CharField(max_length=255, unique=True)
-    description = models.TextField(blank=True)
+    description = models.TextField()
     name = models.CharField(max_length=255)
 
     class Meta:

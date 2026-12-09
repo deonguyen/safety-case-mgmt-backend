@@ -7,7 +7,7 @@ class ProjectModel(AuditBaseModel):
     """Represents a project created by a user."""
 
     code = models.CharField(max_length=255, unique=True)
-    description = models.TextField(blank=True)
+    description = models.TextField()
     name = models.CharField(max_length=255)
     owner = models.ForeignKey(
         User,

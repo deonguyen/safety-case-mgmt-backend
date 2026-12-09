@@ -8,7 +8,7 @@ class GsnRelationshipModel(AuditBaseModel):
 
     type = models.CharField(max_length=255, unique=True)
     shape = models.CharField(max_length=255)
-    description = models.TextField(blank=True, null=True)
+    description = models.TextField()
 
     class Meta:
         db_table = "gsn_relationship"

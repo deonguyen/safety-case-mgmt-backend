@@ -58,5 +58,5 @@ class SafetyCaseModel(AuditBaseModel):
 
     class Meta:
         db_table = "safety_case"
-        verbose_name_plural = "Safety Cases"
         verbose_name = "Safety Case"
+        verbose_name_plural = "Safety Cases"

@@ -14,6 +14,8 @@ class AuditBaseModel(models.Model):
         on_delete=models.SET_NULL,
         db_column="created_by",
         help_text="User who created the record.",
+        blank=True,
+        null=True,
     )
 
     created_time = models.DateTimeField(
@@ -27,6 +29,8 @@ class AuditBaseModel(models.Model):
         on_delete=models.SET_NULL,
         db_column="modified_by",
         help_text="User who last modified the record.",
+        blank=True,
+        null=True,
     )
 
     modified_time = models.DateTimeField(

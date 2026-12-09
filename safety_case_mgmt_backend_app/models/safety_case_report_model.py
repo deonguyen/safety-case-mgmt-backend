@@ -9,7 +9,7 @@ class SafetyCaseReportModel(AuditBaseModel):
     """Represents a report for a safety case."""
 
     title = models.CharField(max_length=255)
-    description = models.TextField(blank=True)
+    statement = models.TextField()
     reporter = models.ForeignKey(
         User,
         related_name="safety_case_report_reporter_id_x_user_id",

@@ -15,14 +15,11 @@ from safety_case_mgmt_backend_app.services.azure_auth_middleware import User
 class SafetyCaseSerializer(serializers.ModelSerializer):
     """Serializer for the SafetyCase model."""
 
-    owner_id = serializers.PrimaryKeyRelatedField(
-        queryset=User.objects.all(), source="owner"
-    )
     level_id = serializers.PrimaryKeyRelatedField(
         queryset=SafetyCaseLevelModel.objects.all(), source="level"
     )
-    type_id = serializers.PrimaryKeyRelatedField(
-        queryset=GsnElementModel.objects.all(), source="type"
+    owner_id = serializers.PrimaryKeyRelatedField(
+        queryset=User.objects.all(), source="owner"
     )
     parent_id = serializers.PrimaryKeyRelatedField(
         queryset=SafetyCaseModel.objects.all(),
@@ -33,11 +30,14 @@ class SafetyCaseSerializer(serializers.ModelSerializer):
     project_id = serializers.PrimaryKeyRelatedField(
         queryset=ProjectModel.objects.all(), source="project"
     )
+    status_code = serializers.ReadOnlyField(source="status.code")
     status_id = serializers.PrimaryKeyRelatedField(
         queryset=SafetyCaseStatusModel.objects.all(),
         source="status",
     )
-    status_code = serializers.ReadOnlyField(source="status.code")
+    type_id = serializers.PrimaryKeyRelatedField(
+        queryset=GsnElementModel.objects.all(), source="type"
+    )
 
     class Meta:
         """Meta class for SafetyCaseSerializer."""
