@@ -30,6 +30,7 @@ class SafetyCaseReportSerializer(AuditBaseSerializer):
         required=False,
         allow_null=True,
     )
+    status_code = serializers.ReadOnlyField(source="status.code")
     status_id = serializers.PrimaryKeyRelatedField(
         queryset=SafetyCaseReportStatusModel.objects.all(),
         source="status",
