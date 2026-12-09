@@ -18,10 +18,8 @@ class SafetyCaseReleaseModel(AuditBaseModel):
         related_name="safety_case_release_project_id_x_project_id",
         on_delete=models.DO_NOTHING,
         db_column="project_id",
-        null=True,
-        blank=True,
     )
-    version = models.CharField(max_length=50, blank=True)
+    version = models.CharField(max_length=50)
 
     class Meta:
         db_table = "safety_case_release"

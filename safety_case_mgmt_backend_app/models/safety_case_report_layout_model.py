@@ -18,8 +18,6 @@ class SafetyCaseReportLayoutModel(AuditBaseModel):
         related_name="safety_case_report_layout_project_id_x_project_id",
         on_delete=models.DO_NOTHING,
         db_column="project_id",
-        null=True,
-        blank=True,
     )
     user = models.ForeignKey(
         User,

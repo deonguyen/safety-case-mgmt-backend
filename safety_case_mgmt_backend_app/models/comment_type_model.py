@@ -7,6 +7,7 @@ class CommentTypeModel(AuditBaseModel):
     """Represents a type of comment that can be associated with a safety case comment."""
 
     code = models.CharField(max_length=255, unique=True)
+    description = models.TextField(blank=True)
     name = models.CharField(max_length=255)
 
     class Meta:

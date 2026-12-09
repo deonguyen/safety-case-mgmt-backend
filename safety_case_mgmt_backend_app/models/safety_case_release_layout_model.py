@@ -1,11 +1,9 @@
 from django.db import models
 from django.contrib.auth.models import User
 from safety_case_mgmt_backend_app.models.project_model import ProjectModel
-from safety_case_mgmt_backend_app.models.gsn_element_model import GsnElementModel
-from safety_case_mgmt_backend_app.models.safety_case_level_model import (
-    SafetyCaseLevelModel,
+from safety_case_mgmt_backend_app.models.safety_case_release_model import (
+    SafetyCaseReleaseModel,
 )
-from safety_case_mgmt_backend_app.models.safety_case_release_model import SafetyCaseReleaseModel
 from .base_model import AuditBaseModel
 
 
@@ -16,8 +14,6 @@ class SafetyCaseReleaseLayoutModel(AuditBaseModel):
         related_name="safety_case_release_layout_project_id_x_project_id",
         on_delete=models.DO_NOTHING,
         db_column="project_id",
-        null=True,
-        blank=True,
     )
     user = models.ForeignKey(
         User,

@@ -20,8 +20,6 @@ class SafetyCaseReportNodeModel(AuditBaseModel):
         related_name="safety_case_report_node_level_id_x_level_id",
         on_delete=models.DO_NOTHING,
         db_column="level_id",
-        null=True,
-        blank=True,
     )
     name = models.CharField(max_length=255)
     owner = models.ForeignKey(
@@ -29,8 +27,6 @@ class SafetyCaseReportNodeModel(AuditBaseModel):
         related_name="safety_case_report_node_owner_id_x_user_id",
         on_delete=models.DO_NOTHING,
         db_column="owner_id",
-        null=True,
-        blank=True,
     )
     parent = models.ForeignKey(
         "self",
@@ -45,33 +41,25 @@ class SafetyCaseReportNodeModel(AuditBaseModel):
         related_name="safety_case_report_node_project_id_x_project_id",
         on_delete=models.DO_NOTHING,
         db_column="project_id",
-        null=True,
-        blank=True,
     )
     safety_case_report = models.ForeignKey(
         SafetyCaseReportModel,
         related_name="safety_case_report_node_safety_case_report_id_x_safety_case_report_id",
         on_delete=models.DO_NOTHING,
         db_column="safety_case_report_id",
-        null=True,
-        blank=True,
     )
-    statement = models.TextField(blank=True)
+    statement = models.TextField()
     status = models.ForeignKey(
         SafetyCaseStatusModel,
         related_name="safety_case_report_node_status_id_x_status_id",
         on_delete=models.DO_NOTHING,
         db_column="status_id",
-        null=True,
-        blank=True,
     )
     type = models.ForeignKey(
         GsnElementModel,
         related_name="safety_case_report_node_type_id_x_type_id",
         on_delete=models.DO_NOTHING,
         db_column="type_id",
-        null=True,
-        blank=True,
     )
     version =  models.CharField(max_length=255)
 

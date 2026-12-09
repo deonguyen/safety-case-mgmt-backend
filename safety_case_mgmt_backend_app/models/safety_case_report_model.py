@@ -15,8 +15,6 @@ class SafetyCaseReportModel(AuditBaseModel):
         related_name="safety_case_report_reporter_id_x_user_id",
         on_delete=models.DO_NOTHING,
         db_column="reporter_id",
-        null=True,
-        blank=True,
     )
     reviewer = models.ForeignKey(
         User,
@@ -31,16 +29,12 @@ class SafetyCaseReportModel(AuditBaseModel):
         related_name="safety_case_report_project_id_x_project_id",
         on_delete=models.DO_NOTHING,
         db_column="project_id",
-        null=True,
-        blank=True,
     )
     status = models.ForeignKey(
         SafetyCaseReportStatusModel,
         related_name="safety_case_report_status_id_x_status_id",
         on_delete=models.DO_NOTHING,
         db_column="status_id",
-        null=True,
-        blank=True,
     )
     version = models.CharField(max_length=50, blank=True)
 

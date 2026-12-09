@@ -20,8 +20,6 @@ class SafetyCaseReleaseNodeModel(AuditBaseModel):
         related_name="safety_case_release_node_level_id_x_level_id",
         on_delete=models.DO_NOTHING,
         db_column="level_id",
-        null=True,
-        blank=True,
     )
     name = models.CharField(max_length=255)
     owner = models.ForeignKey(
@@ -29,8 +27,6 @@ class SafetyCaseReleaseNodeModel(AuditBaseModel):
         related_name="safety_case_release_node_owner_id_x_user_id",
         on_delete=models.DO_NOTHING,
         db_column="owner_id",
-        null=True,
-        blank=True,
     )
     parent = models.ForeignKey(
         "self",
@@ -45,25 +41,19 @@ class SafetyCaseReleaseNodeModel(AuditBaseModel):
         related_name="safety_case_release_node_project_id_x_project_id",
         on_delete=models.DO_NOTHING,
         db_column="project_id",
-        null=True,
-        blank=True,
     )
     safety_case_release = models.ForeignKey(
         SafetyCaseReleaseModel,
         related_name="safety_case_release_node_safety_case_release_id_x_safety_case_release_id",
         on_delete=models.DO_NOTHING,
         db_column="safety_case_release_id",
-        null=True,
-        blank=True,
     )
-    statement = models.TextField(blank=True)
+    statement = models.TextField()
     type = models.ForeignKey(
         GsnElementModel,
         related_name="safety_case_release_node_type_id_x_type_id",
         on_delete=models.DO_NOTHING,
         db_column="type_id",
-        null=True,
-        blank=True,
     )
     version =  models.CharField(max_length=255)
 

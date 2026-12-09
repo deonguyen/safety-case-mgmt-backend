@@ -12,8 +12,6 @@ class AuditBaseModel(models.Model):
         User,
         related_name="%(app_label)s_%(class)s_created",
         on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
         db_column="created_by",
         help_text="User who created the record.",
     )
@@ -27,8 +25,6 @@ class AuditBaseModel(models.Model):
         User,
         related_name="%(app_label)s_%(class)s_modified",
         on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
         db_column="modified_by",
         help_text="User who last modified the record.",
     )

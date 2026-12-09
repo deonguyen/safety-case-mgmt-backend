@@ -20,8 +20,6 @@ class SafetyCaseModel(AuditBaseModel):
         related_name="safety_case_level_id_x_level_id",
         on_delete=models.DO_NOTHING,
         db_column="level_id",
-        null=True,
-        blank=True,
     )
     name = models.CharField(max_length=255)
     owner = models.ForeignKey(
@@ -29,8 +27,6 @@ class SafetyCaseModel(AuditBaseModel):
         related_name="safety_case_owner_id_x_user_id",
         on_delete=models.DO_NOTHING,
         db_column="owner_id",
-        null=True,
-        blank=True,
     )
     parent = models.ForeignKey(
         "self",
@@ -45,25 +41,19 @@ class SafetyCaseModel(AuditBaseModel):
         related_name="safety_case_project_id_x_project_id",
         on_delete=models.DO_NOTHING,
         db_column="project_id",
-        null=True,
-        blank=True,
     )
-    statement = models.TextField(blank=True)
+    statement = models.TextField()
     status = models.ForeignKey(
         SafetyCaseStatusModel,
         related_name="safety_case_status_id_x_status_id",
         on_delete=models.DO_NOTHING,
         db_column="status_id",
-        null=True,
-        blank=True,
     )
     type = models.ForeignKey(
         GsnElementModel,
         related_name="safety_case_type_id_x_type_id",
         on_delete=models.DO_NOTHING,
         db_column="type_id",
-        null=True,
-        blank=True,
     )
 
     class Meta:
