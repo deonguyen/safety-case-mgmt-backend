@@ -1,7 +1,9 @@
 from django.db import models
 from django.contrib.auth.models import User
 from safety_case_mgmt_backend_app.models.project_model import ProjectModel
-from safety_case_mgmt_backend_app.models.safety_case_report_status_model import SafetyCaseReportStatusModel
+from safety_case_mgmt_backend_app.models.safety_case_report_status_model import (
+    SafetyCaseReportStatusModel,
+)
 from .audit_base_model import AuditBaseModel
 
 
@@ -9,7 +11,7 @@ class SafetyCaseReportModel(AuditBaseModel):
     """Represents a report for a safety case."""
 
     title = models.CharField(max_length=255)
-    statement = models.TextField()
+    description = models.TextField(null=True)
     reporter = models.ForeignKey(
         User,
         related_name="safety_case_report_reporter_id_x_user_id",

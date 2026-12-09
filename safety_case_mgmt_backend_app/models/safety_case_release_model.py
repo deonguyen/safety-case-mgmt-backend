@@ -12,7 +12,7 @@ class SafetyCaseReleaseModel(AuditBaseModel):
     """Represents a report for a safety case."""
 
     title = models.CharField(max_length=255)
-    description = models.TextField()
+    description = models.TextField(null=True)
     project = models.ForeignKey(
         ProjectModel,
         related_name="safety_case_release_project_id_x_project_id",
