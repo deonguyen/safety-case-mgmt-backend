@@ -117,6 +117,12 @@ COMMENT_TYPES = [
     {"code": "SUGGESTION", "name": "SUGGESTION"},
 ]
 
+SAFETY_CASE_REPORT_STATUSES = [
+    {"code": "SUBMITTED", "name": "SUBMITTED"},
+    {"code": "APPROVED", "name": "APPROVED"},
+    {"code": "REJECTED", "name": "REJECTED"},
+]
+
 def _get_model(apps, model_name):
     """Retrieve model from historical migration apps or fallback to global apps."""
     try:
@@ -141,6 +147,7 @@ def create_initial_data(apps, schema_editor):
     GsnClaimArgumentEvidenceModel = _get_model(apps, "GsnClaimArgumentEvidenceModel")
     SafetyCaseStatusModel = _get_model(apps, "SafetyCaseStatusModel")
     CommentTypeModel = _get_model(apps, "CommentTypeModel")
+    SafetyCaseReportStatusModel = _get_model(apps, "SafetyCaseReportStatusModel")
     
     # 1. Create Users
     username = os.environ.get("DJANGO_SUPERUSER_USERNAME", "admin")
@@ -279,6 +286,21 @@ def create_initial_data(apps, schema_editor):
                 defaults=defaults,
             )
 
+    # 11. Create Safety Case Report Statuses
+    if SafetyCaseReportStatusModel:
+        field_names = [f.name for f in SafetyCaseReportStatusModel._meta.fields]
+        for item in SAFETY_CASE_REPORT_STATUSES:
+            defaults = {"name": item["name"]}
+            if owner:
+                if "created_by" in field_names:
+                    defaults["created_by"] = owner
+                if "modified_by" in field_names:
+                    defaults["modified_by"] = owner
+            SafetyCaseReportStatusModel.objects.update_or_create(
+                code=item["code"],
+                defaults=defaults,
+            )
+
 
 def remove_initial_data(apps, schema_editor):
     """Rollback initial data creation."""
@@ -292,6 +314,7 @@ def remove_initial_data(apps, schema_editor):
     GsnClaimArgumentEvidenceModel = _get_model(apps, "GsnClaimArgumentEvidenceModel")
     SafetyCaseStatusModel = _get_model(apps, "SafetyCaseStatusModel")
     CommentTypeModel = _get_model(apps, "CommentTypeModel")
+    SafetyCaseReportStatusModel = _get_model(apps, "SafetyCaseReportStatusModel")
 
     # 1. Remove initial Project
     ProjectModel.objects.filter(code="PROJ-001").delete()
@@ -339,6 +362,11 @@ def remove_initial_data(apps, schema_editor):
     if CommentTypeModel:
         type_codes = [item["code"] for item in COMMENT_TYPES]
         CommentTypeModel.objects.filter(code__in=type_codes).delete()
+
+    # 11. Remove initial Safety Case Report Statuses
+    if SafetyCaseReportStatusModel:
+        report_status_codes = [item["code"] for item in SAFETY_CASE_REPORT_STATUSES]
+        SafetyCaseReportStatusModel.objects.filter(code__in=report_status_codes).delete()
 
 
 class Migration(migrations.Migration):
