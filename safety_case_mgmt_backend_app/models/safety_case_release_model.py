@@ -9,8 +9,10 @@ from .base_model import AuditBaseModel
 
 
 class SafetyCaseReleaseModel(AuditBaseModel):
-    """Represents a release of a safety case."""
+    """Represents a report for a safety case."""
 
+    title = models.CharField(max_length=255)
+    description = models.TextField(blank=True)
     project = models.ForeignKey(
         ProjectModel,
         related_name="safety_case_release_project_id_x_project_id",
@@ -19,6 +21,7 @@ class SafetyCaseReleaseModel(AuditBaseModel):
         null=True,
         blank=True,
     )
+    version = models.CharField(max_length=50, blank=True)
 
     class Meta:
         db_table = "safety_case_release"
