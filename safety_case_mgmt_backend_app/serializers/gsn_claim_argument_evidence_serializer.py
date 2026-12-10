@@ -4,6 +4,7 @@ from safety_case_mgmt_backend_app.models.gsn_claim_argument_evidence_model impor
 from safety_case_mgmt_backend_app.serializers.audit_base_serializer import (
     AuditBaseSerializer,
 )
+from rest_framework import serializers
 
 
 class GsnClaimArgumentEvidenceSerializer(AuditBaseSerializer):

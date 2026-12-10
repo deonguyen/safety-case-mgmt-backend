@@ -1,7 +1,6 @@
 from django.db import models
 from safety_case_mgmt_backend_app.models.comment_type_model import CommentTypeModel
 from safety_case_mgmt_backend_app.models.project_model import ProjectModel
-from safety_case_mgmt_backend_app.models.safety_case_model import SafetyCaseModel
 from safety_case_mgmt_backend_app.models.safety_case_report_node_model import SafetyCaseReportNodeModel
 from .audit_base_model import AuditBaseModel
 

@@ -7,7 +7,6 @@ from safety_case_mgmt_backend_app.models.safety_case_level_model import (
 )
 from safety_case_mgmt_backend_app.models.safety_case_release_model import SafetyCaseReleaseModel
 from safety_case_mgmt_backend_app.models.safety_case_release_model import SafetyCaseReleaseModel
-from safety_case_mgmt_backend_app.models.safety_case_status_model import SafetyCaseStatusModel
 from .audit_base_model import AuditBaseModel
 
 
