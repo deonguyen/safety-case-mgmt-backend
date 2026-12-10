@@ -1,12 +1,12 @@
 from django.db import models
-from .base_model import AuditBaseModel
+from .audit_base_model import AuditBaseModel
 
 
 class SafetyCaseLevelModel(AuditBaseModel):
     """Represents a safety case level created by a user."""
 
     code = models.CharField(max_length=255, unique=True)
-    description = models.TextField(blank=True)
+    description = models.TextField()
     name = models.CharField(max_length=255)
 
     class Meta:

@@ -5,9 +5,12 @@ from safety_case_mgmt_backend_app.models.goal_criteria_model import (
     GoalCriteriaModel,
 )
 from safety_case_mgmt_backend_app.models.safety_case_model import SafetyCaseModel
+from safety_case_mgmt_backend_app.serializers.audit_base_serializer import (
+    AuditBaseSerializer,
+)
 
 
-class GoalCriteriaSerializer(serializers.ModelSerializer):
+class GoalCriteriaSerializer(AuditBaseSerializer):
     """Serializer for the GoalCriteria model."""
 
     owner_id = serializers.PrimaryKeyRelatedField(

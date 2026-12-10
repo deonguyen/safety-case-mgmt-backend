@@ -1,11 +1,12 @@
-from rest_framework import serializers
-
 from safety_case_mgmt_backend_app.models.gsn_decorator_modifier_model import (
     GsnDecoratorModifierModel,
 )
+from safety_case_mgmt_backend_app.serializers.audit_base_serializer import (
+    AuditBaseSerializer,
+)
 
 
-class GsnDecoratorModifierSerializer(serializers.ModelSerializer):
+class GsnDecoratorModifierSerializer(AuditBaseSerializer):
     """Serializer for the GsnDecoratorModifier model."""
 
     class Meta:

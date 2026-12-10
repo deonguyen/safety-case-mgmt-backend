@@ -8,7 +8,7 @@ router = DefaultRouter()
 router.register(
     r"gsnclaimargumentevidences",
     GsnClaimArgumentEvidenceViewSet,
-    basename="gsnclaimargumentevidence",
+    basename="gsn-claim-argument-evidence",
 )
 
 urlpatterns = router.urls

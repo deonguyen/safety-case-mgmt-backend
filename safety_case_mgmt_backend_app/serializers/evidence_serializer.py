@@ -5,9 +5,12 @@ from safety_case_mgmt_backend_app.models.evidence_model import EvidenceModel
 from safety_case_mgmt_backend_app.models.goal_criteria_model import (
     GoalCriteriaModel,
 )
+from safety_case_mgmt_backend_app.serializers.audit_base_serializer import (
+    AuditBaseSerializer,
+)
 
 
-class EvidenceSerializer(serializers.ModelSerializer):
+class EvidenceSerializer(AuditBaseSerializer):
     """Serializer for the Evidence model."""
 
     goal_criteria_id = serializers.PrimaryKeyRelatedField(

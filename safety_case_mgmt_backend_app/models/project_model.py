@@ -1,13 +1,13 @@
 from django.contrib.auth.models import User
 from django.db import models
-from .base_model import AuditBaseModel
+from .audit_base_model import AuditBaseModel
 
 
 class ProjectModel(AuditBaseModel):
     """Represents a project created by a user."""
 
     code = models.CharField(max_length=255, unique=True)
-    description = models.TextField(blank=True)
+    description = models.TextField(null=True)
     name = models.CharField(max_length=255)
     owner = models.ForeignKey(
         User,

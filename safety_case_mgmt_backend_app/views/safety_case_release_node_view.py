@@ -2,11 +2,11 @@ import django_filters
 from rest_framework import permissions, viewsets
 from rest_framework.pagination import PageNumberPagination
 
-from safety_case_mgmt_backend_app.models.safety_case_comment_snapshot_model import (
-    SafetyCaseCommentSnapshotModel,
+from safety_case_mgmt_backend_app.models.safety_case_release_node_model import (
+    SafetyCaseReleaseNodeModel,
 )
-from safety_case_mgmt_backend_app.serializers.safety_case_comment_snapshot_serializer import (
-    SafetyCaseCommentSnapshotSerializer,
+from safety_case_mgmt_backend_app.serializers.safety_case_release_node_serializer import (
+    SafetyCaseReleaseNodeSerializer,
 )
 
 
@@ -16,15 +16,15 @@ class StandardResultsSetPagination(PageNumberPagination):
     max_page_size = None
 
 
-class SafetyCaseCommentSnapshotViewSet(viewsets.ModelViewSet):
-    """API endpoint that allows safety case comment snapshots to be viewed or edited."""
+class SafetyCaseReleaseNodeViewSet(viewsets.ModelViewSet):
+    """API endpoint that allows safety case release nodes to be viewed or edited."""
 
-    queryset = SafetyCaseCommentSnapshotModel.objects.all()
-    serializer_class = SafetyCaseCommentSnapshotSerializer
+    queryset = SafetyCaseReleaseNodeModel.objects.all()
+    serializer_class = SafetyCaseReleaseNodeSerializer
     pagination_class = StandardResultsSetPagination
     permission_classes = [permissions.IsAuthenticated]
     filter_backends = [django_filters.rest_framework.DjangoFilterBackend]
-    filterset_fields = ["created_by", "modified_by"]
+    filterset_fields = ["created_by", "modified_by", "project", "safety_case_release"]
 
     def perform_create(self, serializer):
         user = self.request.user if self.request.user.is_authenticated else None

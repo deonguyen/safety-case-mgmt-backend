@@ -1,6 +1,7 @@
 import django_filters
-from rest_framework import permissions, viewsets
+from rest_framework import permissions, status, viewsets
 from rest_framework.pagination import PageNumberPagination
+from rest_framework.response import Response
 
 from safety_case_mgmt_backend_app.models.safety_case_comment_model import (
     SafetyCaseCommentModel,
@@ -9,6 +10,7 @@ from safety_case_mgmt_backend_app.serializers.safety_case_comment_serializer imp
     SafetyCaseCommentSerializer,
 )
 
+
 class StandardResultsSetPagination(PageNumberPagination):
     page_size = None
     page_size_query_param = "page_size"
@@ -16,21 +18,66 @@ class StandardResultsSetPagination(PageNumberPagination):
 
 
 class SafetyCaseCommentViewSet(viewsets.ModelViewSet):
-    """ViewSet for SafetyCaseComment."""
+    """API endpoint that allows safety case comments to be viewed or edited."""
 
     queryset = SafetyCaseCommentModel.objects.select_related(
-        "safety_case", "type"
+        "project",
+        "safety_case",
+        "type",
     ).all()
     serializer_class = SafetyCaseCommentSerializer
     pagination_class = StandardResultsSetPagination
     permission_classes = [permissions.IsAuthenticated]
     filter_backends = [django_filters.rest_framework.DjangoFilterBackend]
-    filterset_fields = ["safety_case_id", "type_id", "is_resolved"]
+    filterset_fields = [
+        "is_resolved",
+        "project",
+        "project_id",
+        "safety_case",
+        "safety_case_id",
+        "type",
+        "type_id",
+    ]
 
-    def perform_create(self, serializer):
-        user = self.request.user if self.request.user.is_authenticated else None
-        serializer.save(created_by=user, modified_by=user)
+    def create(self, request, *args, **kwargs):
+        try:
+            mutable_data = request.data.copy()
 
-    def perform_update(self, serializer):
-        user = self.request.user if self.request.user.is_authenticated else None
-        serializer.save(modified_by=user)
+            for field in ["project", "safety_case", "type"]:
+                field_id = f"{field}_id"
+                if field_id in mutable_data:
+                    mutable_data[field] = mutable_data.get(field_id)
+
+            serializer = self.get_serializer(data=mutable_data)
+            serializer.is_valid(raise_exception=True)
+            self.perform_create(serializer)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        except Exception as exc:
+            error_detail = exc.detail if hasattr(exc, "detail") else str(exc)
+            return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)
+
+    def update(self, request, *args, **kwargs):
+        try:
+            partial = kwargs.pop("partial", False)
+            instance = self.get_object()
+
+            mutable_data = request.data.copy()
+
+            for field in ["project", "safety_case", "type"]:
+                field_id = f"{field}_id"
+                if field_id in mutable_data:
+                    mutable_data[field] = mutable_data.get(field_id)
+
+            serializer = self.get_serializer(
+                instance, data=mutable_data, partial=partial
+            )
+            serializer.is_valid(raise_exception=True)
+            self.perform_update(serializer)
+
+            if getattr(instance, "_prefetched_objects_cache", None):
+                instance._prefetched_objects_cache = {}
+
+            return Response(serializer.data)
+        except Exception as exc:
+            error_detail = exc.detail if hasattr(exc, "detail") else str(exc)
+            return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)

@@ -1,11 +1,12 @@
-from rest_framework import serializers
-
 from safety_case_mgmt_backend_app.models.gsn_relationship_model import (
     GsnRelationshipModel,
 )
+from safety_case_mgmt_backend_app.serializers.audit_base_serializer import (
+    AuditBaseSerializer,
+)
 
 
-class GsnRelationshipSerializer(serializers.ModelSerializer):
+class GsnRelationshipSerializer(AuditBaseSerializer):
     """Serializer for the GsnRelationship model."""
 
     class Meta:

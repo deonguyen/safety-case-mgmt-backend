@@ -1,9 +1,12 @@
 from rest_framework import serializers
 
 from safety_case_mgmt_backend_app.models.project_model import ProjectModel
+from safety_case_mgmt_backend_app.serializers.audit_base_serializer import (
+    AuditBaseSerializer,
+)
 
 
-class ProjectSerializer(serializers.ModelSerializer):
+class ProjectSerializer(AuditBaseSerializer):
     """Serializer for the Project model."""
 
     owner_id = serializers.ReadOnlyField(source="owner.id")

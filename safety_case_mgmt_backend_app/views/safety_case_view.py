@@ -20,7 +20,9 @@ class SafetyCaseViewSet(viewsets.ModelViewSet):
     API endpoint that allows safety cases to be viewed or edited.
     """
 
-    queryset = SafetyCaseModel.objects.select_related("owner", "level", "type", "status").all()
+    queryset = SafetyCaseModel.objects.select_related(
+        "owner", "level", "type", "status"
+    ).all()
     serializer_class = SafetyCaseSerializer
     pagination_class = StandardResultsSetPagination
     permission_classes = [permissions.IsAuthenticated]
@@ -44,9 +46,10 @@ class SafetyCaseViewSet(viewsets.ModelViewSet):
         try:
             mutable_data = request.data.copy()
 
-            # for field in ["owner_id", "level_id", "type_id"]:
-            #     if field in mutable_data:
-            #         mutable_data[field] = mutable_data.get(field)
+            for field in ["level", "owner", "project", "parent", "type", "status"]:
+                field_id = f"{field}_id"
+                if field_id in mutable_data:
+                    mutable_data[field] = mutable_data.get(field_id)
 
             serializer = self.get_serializer(data=mutable_data)
             serializer.is_valid(raise_exception=True)
@@ -57,29 +60,27 @@ class SafetyCaseViewSet(viewsets.ModelViewSet):
             return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)
 
     def update(self, request, *args, **kwargs):
-        partial = kwargs.pop("partial", False)
-        instance = self.get_object()
+        try:
+            partial = kwargs.pop("partial", False)
+            instance = self.get_object()
 
-        mutable_data = request.data.copy()
+            mutable_data = request.data.copy()
 
-        for field in ["owner", "level", "type", "status"]:
-            field_id = f"{field}_id"
-            if field_id in mutable_data:
-                mutable_data[field] = mutable_data.get(field_id)
+            for field in ["level", "owner", "project", "parent", "type", "status"]:
+                field_id = f"{field}_id"
+                if field_id in mutable_data:
+                    mutable_data[field] = mutable_data.get(field_id)
 
-        serializer = self.get_serializer(instance, data=mutable_data, partial=partial)
-        serializer.is_valid(raise_exception=True)
-        self.perform_update(serializer)
+            serializer = self.get_serializer(
+                instance, data=mutable_data, partial=partial
+            )
+            serializer.is_valid(raise_exception=True)
+            self.perform_update(serializer)
 
-        if getattr(instance, "_prefetched_objects_cache", None):
-            instance._prefetched_objects_cache = {}
+            if getattr(instance, "_prefetched_objects_cache", None):
+                instance._prefetched_objects_cache = {}
 
-        return Response(serializer.data)
-
-    def perform_create(self, serializer):
-        user = self.request.user if self.request.user.is_authenticated else None
-        serializer.save(created_by=user, modified_by=user)
-
-    def perform_update(self, serializer):
-        user = self.request.user if self.request.user.is_authenticated else None
-        serializer.save(modified_by=user)
+            return Response(serializer.data)
+        except Exception as exc:
+            error_detail = exc.detail if hasattr(exc, "detail") else str(exc)
+            return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)

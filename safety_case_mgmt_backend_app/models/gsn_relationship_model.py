@@ -1,6 +1,6 @@
 from django.db import models
 
-from .base_model import AuditBaseModel
+from .audit_base_model import AuditBaseModel
 
 
 class GsnRelationshipModel(AuditBaseModel):
@@ -8,7 +8,7 @@ class GsnRelationshipModel(AuditBaseModel):
 
     type = models.CharField(max_length=255, unique=True)
     shape = models.CharField(max_length=255)
-    description = models.TextField(blank=True, null=True)
+    description = models.TextField(null=True)
 
     class Meta:
         db_table = "gsn_relationship"
