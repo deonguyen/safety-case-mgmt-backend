@@ -7,7 +7,7 @@ from safety_case_mgmt_backend_app.serializers.audit_base_serializer import (
 
 
 class SafetyCaseReportStatusSerializer(AuditBaseSerializer):
-    """Serializer for the SafetyCaseReportStatus model."""
     class Meta:
         model = SafetyCaseReportStatusModel
         fields = "__all__"
+        read_only_fields = AuditBaseSerializer.Meta.read_only_fields

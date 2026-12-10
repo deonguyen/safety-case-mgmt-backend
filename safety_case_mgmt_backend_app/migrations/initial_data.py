@@ -12,16 +12,6 @@ GSN_ELEMENTS = [
     {"type": "Justification", "shape": "Oval with a J at the bottom right"},
 ]
 
-GSN_MODULAR_DIALECTIC = [
-    {"type": "Module", "shape": "Rectangle with a smaller top-left tab", "description": "Modular extension container for architecture views."},
-    {"type": "Contract", "shape": "Rectangle with a smaller top-left tab", "description": "Inter-module contract/interface element."},
-    {"type": "Away Goal", "shape": "Rectangle with a horizontal dividing line near bottom", "description": "Away element referencing a Goal from an external module."},
-    {"type": "Away Solution", "shape": "Circle with a horizontal dividing line near bottom", "description": "Away element referencing a Solution from an external module."},
-    {"type": "Away Context", "shape": "Rounded Rectangle with a horizontal dividing line near bottom", "description": "Away element referencing a Context from an external module."},
-    {"type": "Away Assumption", "shape": "Oval with an A and horizontal dividing line near bottom", "description": "Away element referencing an Assumption from an external module."},
-    {"type": "Away Justification", "shape": "Oval with a J and horizontal dividing line near bottom", "description": "Away element referencing a Justification from an external module."},
-]
-
 GSN_RELATIONSHIPS = [
     {
         "type": "SupportedBy",
@@ -142,7 +132,6 @@ def create_initial_data(apps, schema_editor):
     GsnElementModel = _get_model(apps, "GsnElementModel")
     GsnRelationshipModel = _get_model(apps, "GsnRelationshipModel")
     GsnDecoratorModifierModel = _get_model(apps, "GsnDecoratorModifierModel")
-    GsnModularDialecticModel = _get_model(apps, "GsnModularDialecticModel")
     SafetyCaseLevelModel = _get_model(apps, "SafetyCaseLevelModel")
     GsnClaimArgumentEvidenceModel = _get_model(apps, "GsnClaimArgumentEvidenceModel")
     SafetyCaseStatusModel = _get_model(apps, "SafetyCaseStatusModel")
@@ -183,8 +172,6 @@ def create_initial_data(apps, schema_editor):
 
     # 3. Create GSN Elements
     if GsnElementModel:
-        # Clean up any modular elements previously seeded into GsnElementModel
-        GsnElementModel.objects.filter(type__in=[item["type"] for item in GSN_MODULAR_DIALECTIC]).delete()
         for item in GSN_ELEMENTS:
             defaults = {"shape": item["shape"]}
             if "description" in item:
@@ -216,18 +203,7 @@ def create_initial_data(apps, schema_editor):
                 },
             )
 
-    # 6. Create GSN Modular & Dialectic Elements
-    if GsnModularDialecticModel:
-        for item in GSN_MODULAR_DIALECTIC:
-            GsnModularDialecticModel.objects.update_or_create(
-                type=item["type"],
-                defaults={
-                    "shape": item["shape"],
-                    "description": item.get("description", ""),
-                },
-            )
-
-    # 7. Create Safety Case Levels
+    # 6. Create Safety Case Levels
     if SafetyCaseLevelModel:
         field_names = [f.name for f in SafetyCaseLevelModel._meta.fields]
         for item in SAFETY_CASE_LEVELS:
@@ -245,7 +221,7 @@ def create_initial_data(apps, schema_editor):
                 defaults=defaults,
             )
             
-    # 8. Create GSN Claim, Argument, and Evidence Elements
+    # 7. Create GSN Claim, Argument, and Evidence Elements
     if GsnClaimArgumentEvidenceModel:
         for item in GSN_CLAIM_ARGUMENT_EVIDENCE:
             GsnClaimArgumentEvidenceModel.objects.update_or_create(
@@ -256,7 +232,7 @@ def create_initial_data(apps, schema_editor):
                 },
             )
 
-    # 9. Create Safety Case Statuses
+    # 8. Create Safety Case Statuses
     if SafetyCaseStatusModel:
         field_names = [f.name for f in SafetyCaseStatusModel._meta.fields]
         for item in SAFETY_CASE_STATUSES:
@@ -271,7 +247,7 @@ def create_initial_data(apps, schema_editor):
                 defaults=defaults,
             )
 
-    # 10. Create Comment Types
+    # 9. Create Comment Types
     if CommentTypeModel:
         field_names = [f.name for f in CommentTypeModel._meta.fields]
         for item in COMMENT_TYPES:
@@ -286,7 +262,7 @@ def create_initial_data(apps, schema_editor):
                 defaults=defaults,
             )
 
-    # 11. Create Safety Case Report Statuses
+    # 10. Create Safety Case Report Statuses
     if SafetyCaseReportStatusModel:
         field_names = [f.name for f in SafetyCaseReportStatusModel._meta.fields]
         for item in SAFETY_CASE_REPORT_STATUSES:
@@ -309,7 +285,6 @@ def remove_initial_data(apps, schema_editor):
     GsnElementModel = _get_model(apps, "GsnElementModel")
     GsnRelationshipModel = _get_model(apps, "GsnRelationshipModel")
     GsnDecoratorModifierModel = _get_model(apps, "GsnDecoratorModifierModel")
-    GsnModularDialecticModel = _get_model(apps, "GsnModularDialecticModel")
     SafetyCaseLevelModel = _get_model(apps, "SafetyCaseLevelModel")
     GsnClaimArgumentEvidenceModel = _get_model(apps, "GsnClaimArgumentEvidenceModel")
     SafetyCaseStatusModel = _get_model(apps, "SafetyCaseStatusModel")
@@ -338,32 +313,27 @@ def remove_initial_data(apps, schema_editor):
         dec_types = [item["type"] for item in GSN_DECORATORS_MODIFIERS]
         GsnDecoratorModifierModel.objects.filter(type__in=dec_types).delete()
 
-    # 6. Remove initial GSN Modular & Dialectic Elements
-    if GsnModularDialecticModel:
-        modular_types = [item["type"] for item in GSN_MODULAR_DIALECTIC]
-        GsnModularDialecticModel.objects.filter(type__in=modular_types).delete()
-
-    # 7. Remove initial Safety Case Levels
+    # 6. Remove initial Safety Case Levels
     if SafetyCaseLevelModel:
         level_codes = [item["code"] for item in SAFETY_CASE_LEVELS]
         SafetyCaseLevelModel.objects.filter(code__in=level_codes).delete()
 
-    # 8. Remove initial GSN Claim, Argument, and Evidence Elements
+    # 7. Remove initial GSN Claim, Argument, and Evidence Elements
     if GsnClaimArgumentEvidenceModel:
         cae_types = [item["type"] for item in GSN_CLAIM_ARGUMENT_EVIDENCE]
         GsnClaimArgumentEvidenceModel.objects.filter(type__in=cae_types).delete()
 
-    # 9. Remove initial Safety Case Statuses
+    # 8. Remove initial Safety Case Statuses
     if SafetyCaseStatusModel:
         status_codes = [item["code"] for item in SAFETY_CASE_STATUSES]
         SafetyCaseStatusModel.objects.filter(code__in=status_codes).delete()
 
-    # 10. Remove initial Comment Types
+    # 9. Remove initial Comment Types
     if CommentTypeModel:
         type_codes = [item["code"] for item in COMMENT_TYPES]
         CommentTypeModel.objects.filter(code__in=type_codes).delete()
 
-    # 11. Remove initial Safety Case Report Statuses
+    # 10. Remove initial Safety Case Report Statuses
     if SafetyCaseReportStatusModel:
         report_status_codes = [item["code"] for item in SAFETY_CASE_REPORT_STATUSES]
         SafetyCaseReportStatusModel.objects.filter(code__in=report_status_codes).delete()
