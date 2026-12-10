@@ -22,7 +22,22 @@ class SafetyCaseReportNodeViewSet(viewsets.ModelViewSet):
 
     def create(self, request, *args, **kwargs):
         try:
-            serializer = self.get_serializer(data=request.data)
+            mutable_data = request.data.copy()
+
+            for field in [
+                "level",
+                "owner",
+                "parent",
+                "project",
+                "safety_case_report",
+                "status",
+                "type",
+            ]:
+                field_id = f"{field}_id"
+                if field_id in mutable_data:
+                    mutable_data[field] = mutable_data.get(field_id)
+
+            serializer = self.get_serializer(data=mutable_data)
             serializer.is_valid(raise_exception=True)
             self.perform_create(serializer)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
@@ -34,8 +49,24 @@ class SafetyCaseReportNodeViewSet(viewsets.ModelViewSet):
         try:
             partial = kwargs.pop("partial", False)
             instance = self.get_object()
+
+            mutable_data = request.data.copy()
+
+            for field in [
+                "level",
+                "owner",
+                "parent",
+                "project",
+                "safety_case_report",
+                "status",
+                "type",
+            ]:
+                field_id = f"{field}_id"
+                if field_id in mutable_data:
+                    mutable_data[field] = mutable_data.get(field_id)
+
             serializer = self.get_serializer(
-                instance, data=request.data, partial=partial
+                instance, data=mutable_data, partial=partial
             )
             serializer.is_valid(raise_exception=True)
             self.perform_update(serializer)

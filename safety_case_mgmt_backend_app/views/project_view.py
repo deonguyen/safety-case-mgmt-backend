@@ -29,6 +29,7 @@ class ProjectViewSet(viewsets.ModelViewSet):
             mutable_data = request.data.copy()
 
             for field in [
+                "owner",
                 "project",
             ]:
                 field_id = f"{field}_id"
@@ -51,6 +52,7 @@ class ProjectViewSet(viewsets.ModelViewSet):
             mutable_data = request.data.copy()
 
             for field in [
+                "owner",
                 "project",
             ]:
                 field_id = f"{field}_id"
