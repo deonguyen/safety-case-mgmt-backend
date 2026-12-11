@@ -75,6 +75,15 @@ class SafetyCaseReportNodeCommentViewSet(viewsets.ModelViewSet):
     def list(self, request, *args, **kwargs):
         try:
             queryset = self.filter_queryset(self.get_queryset())
+
+            id_filters = {
+                key: value
+                for key, value in request.query_params.items()
+                if key.endswith("_id") and value
+            }
+            if id_filters:
+                queryset = queryset.filter(**id_filters)
+
             page = self.paginate_queryset(queryset)
             if page is not None:
                 serializer = self.get_serializer(page, many=True)
