@@ -2,12 +2,13 @@ from safety_case_mgmt_backend_app.models.gsn_element_model import GsnElementMode
 from safety_case_mgmt_backend_app.models.project_model import ProjectModel
 from safety_case_mgmt_backend_app.models.safety_case_level_model import SafetyCaseLevelModel
 from safety_case_mgmt_backend_app.models.safety_case_model import SafetyCaseModel
+from safety_case_mgmt_backend_app.models.safety_case_release_model import SafetyCaseReleaseModel
 from safety_case_mgmt_backend_app.models.safety_case_release_node_model import (
     SafetyCaseReleaseNodeModel,
 )
-from safety_case_mgmt_backend_app.models.safety_case_release_status_model import SafetyCaseReleaseStatusModel
 from safety_case_mgmt_backend_app.models.safety_case_report_model import SafetyCaseReportModel
 from safety_case_mgmt_backend_app.models.safety_case_report_node_model import SafetyCaseReportNodeModel
+from safety_case_mgmt_backend_app.models.safety_case_status_model import SafetyCaseStatusModel
 from safety_case_mgmt_backend_app.serializers.audit_base_serializer import (
     AuditBaseSerializer,
 )
@@ -36,7 +37,7 @@ class SafetyCaseReleaseNodeSerializer(AuditBaseSerializer):
         source="safety_case",
     )
     safety_case_release_id  = serializers.PrimaryKeyRelatedField(
-        queryset=SafetyCaseReleaseNodeModel.objects.all(),
+        queryset=SafetyCaseReleaseModel.objects.all(),
         source="safety_case_release",
     )
     safety_case_report_id= serializers.PrimaryKeyRelatedField(
@@ -48,7 +49,7 @@ class SafetyCaseReleaseNodeSerializer(AuditBaseSerializer):
         source="safety_case_report_node",
     )
     status_id= serializers.PrimaryKeyRelatedField(
-        queryset=SafetyCaseReleaseStatusModel.objects.all(),
+        queryset=SafetyCaseStatusModel.objects.all(),
         source="status",
     )
     type_id= serializers.PrimaryKeyRelatedField(

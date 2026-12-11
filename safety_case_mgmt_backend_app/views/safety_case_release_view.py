@@ -11,7 +11,9 @@ from safety_case_mgmt_backend_app.serializers.safety_case_release_serializer imp
 
 
 class SafetyCaseReleaseViewSet(viewsets.ModelViewSet):
-    queryset = SafetyCaseReleaseModel.objects.all().select_related("project")
+    queryset = SafetyCaseReleaseModel.objects.all().select_related(
+        "project", "safety_case_report"
+    )
     serializer_class = SafetyCaseReleaseSerializer
     permission_classes = [IsAuthenticated]
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
@@ -22,7 +24,7 @@ class SafetyCaseReleaseViewSet(viewsets.ModelViewSet):
         try:
             mutable_data = request.data.copy()
 
-            for field in ["project"]:
+            for field in ["project", "safety_case_report"]:
                 field_id = f"{field}_id"
                 if field_id in mutable_data:
                     mutable_data[field] = mutable_data.get(field_id)
@@ -42,7 +44,7 @@ class SafetyCaseReleaseViewSet(viewsets.ModelViewSet):
 
             mutable_data = request.data.copy()
 
-            for field in ["project"]:
+            for field in ["project", "safety_case_report"]:
                 field_id = f"{field}_id"
                 if field_id in mutable_data:
                     mutable_data[field] = mutable_data.get(field_id)
@@ -73,6 +75,15 @@ class SafetyCaseReleaseViewSet(viewsets.ModelViewSet):
     def list(self, request, *args, **kwargs):
         try:
             queryset = self.filter_queryset(self.get_queryset())
+
+            id_filters = {
+                key: value
+                for key, value in request.query_params.items()
+                if key.endswith("_id") and value
+            }
+            if id_filters:
+                queryset = queryset.filter(**id_filters)
+
             page = self.paginate_queryset(queryset)
             if page is not None:
                 serializer = self.get_serializer(page, many=True)

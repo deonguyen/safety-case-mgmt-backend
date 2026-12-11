@@ -12,7 +12,16 @@ from safety_case_mgmt_backend_app.serializers.safety_case_release_node_serialize
 
 class SafetyCaseReleaseNodeViewSet(viewsets.ModelViewSet):
     queryset = SafetyCaseReleaseNodeModel.objects.all().select_related(
-        "level", "owner", "parent", "project", "safety_case_release", "type"
+        "level",
+        "owner",
+        "parent",
+        "project",
+        "safety_case",
+        "safety_case_release",
+        "safety_case_report",
+        "safety_case_report_node",
+        "status",
+        "type",
     )
     serializer_class = SafetyCaseReleaseNodeSerializer
     permission_classes = [IsAuthenticated]
@@ -29,7 +38,11 @@ class SafetyCaseReleaseNodeViewSet(viewsets.ModelViewSet):
                 "owner",
                 "parent",
                 "project",
+                "safety_case",
                 "safety_case_release",
+                "safety_case_report",
+                "safety_case_report_node",
+                "status",
                 "type",
             ]:
                 field_id = f"{field}_id"
@@ -56,7 +69,11 @@ class SafetyCaseReleaseNodeViewSet(viewsets.ModelViewSet):
                 "owner",
                 "parent",
                 "project",
+                "safety_case",
                 "safety_case_release",
+                "safety_case_report",
+                "safety_case_report_node",
+                "status",
                 "type",
             ]:
                 field_id = f"{field}_id"
@@ -89,6 +106,15 @@ class SafetyCaseReleaseNodeViewSet(viewsets.ModelViewSet):
     def list(self, request, *args, **kwargs):
         try:
             queryset = self.filter_queryset(self.get_queryset())
+
+            id_filters = {
+                key: value
+                for key, value in request.query_params.items()
+                if key.endswith("_id") and value
+            }
+            if id_filters:
+                queryset = queryset.filter(**id_filters)
+
             page = self.paginate_queryset(queryset)
             if page is not None:
                 serializer = self.get_serializer(page, many=True)

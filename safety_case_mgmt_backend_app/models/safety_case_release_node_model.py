@@ -8,9 +8,9 @@ from safety_case_mgmt_backend_app.models.safety_case_level_model import (
 from safety_case_mgmt_backend_app.models.safety_case_model import SafetyCaseModel
 from safety_case_mgmt_backend_app.models.safety_case_release_model import SafetyCaseReleaseModel
 from safety_case_mgmt_backend_app.models.safety_case_release_model import SafetyCaseReleaseModel
-from safety_case_mgmt_backend_app.models.safety_case_release_status_model import SafetyCaseReleaseStatusModel
 from safety_case_mgmt_backend_app.models.safety_case_report_model import SafetyCaseReportModel
 from safety_case_mgmt_backend_app.models.safety_case_report_node_model import SafetyCaseReportNodeModel
+from safety_case_mgmt_backend_app.models.safety_case_status_model import SafetyCaseStatusModel
 from .audit_base_model import AuditBaseModel
 
 
@@ -71,7 +71,7 @@ class SafetyCaseReleaseNodeModel(AuditBaseModel):
     )
     statement = models.TextField()
     status = models.ForeignKey(
-        SafetyCaseReleaseStatusModel,
+        SafetyCaseStatusModel,
         related_name="safety_case_release_node_status_id_x_status_id",
         on_delete=models.DO_NOTHING,
         db_column="status_id",
