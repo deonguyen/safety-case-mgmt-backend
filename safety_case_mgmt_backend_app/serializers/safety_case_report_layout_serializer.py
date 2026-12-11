@@ -22,6 +22,7 @@ class SafetyCaseReportLayoutSerializer(AuditBaseSerializer):
         queryset=SafetyCaseReportModel.objects.all(), source="safety_case_report"
     )
 
+class SafetyCaseReportLayoutSerializer(AuditBaseSerializer):
     class Meta:
         """Meta class for SafetyCaseReportLayoutSerializer."""
 

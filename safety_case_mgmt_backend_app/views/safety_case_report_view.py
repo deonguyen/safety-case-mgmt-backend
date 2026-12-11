@@ -1,6 +1,5 @@
-import django_filters
-from rest_framework import permissions, status, viewsets
-from rest_framework.pagination import PageNumberPagination
+from rest_framework import filters, status, viewsets
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from safety_case_mgmt_backend_app.models.safety_case_report_model import (
@@ -11,40 +10,21 @@ from safety_case_mgmt_backend_app.serializers.safety_case_report_serializer impo
 )
 
 
-class StandardResultsSetPagination(PageNumberPagination):
-    page_size = None
-    page_size_query_param = "page_size"
-    max_page_size = None
-
-
 class SafetyCaseReportViewSet(viewsets.ModelViewSet):
-    """
-    API endpoint that allows safety case reports to be viewed or edited.
-    """
-
-    queryset = SafetyCaseReportModel.objects.select_related(
-        "project", "reporter", "reviewer"
-    ).all()
+    queryset = SafetyCaseReportModel.objects.all().select_related(
+        "reporter", "reviewer", "project", "status"
+    )
     serializer_class = SafetyCaseReportSerializer
-    pagination_class = StandardResultsSetPagination
-    permission_classes = [permissions.IsAuthenticated]
-    filter_backends = [django_filters.rest_framework.DjangoFilterBackend]
-    filterset_fields = [
-        "title",
-        "project",
-        "project_id",
-        "reporter",
-        "reporter_id",
-        "reviewer",
-        "reviewer_id",
-        "version",
-    ]
+    permission_classes = [IsAuthenticated]
+    filter_backends = [filters.SearchFilter, filters.OrderingFilter]
+    search_fields = ["title", "version"]
+    ordering_fields = ["created_time", "title"]
 
     def create(self, request, *args, **kwargs):
         try:
             mutable_data = request.data.copy()
 
-            for field in ["project", "reporter", "reviewer", "status"]:
+            for field in ["reporter", "reviewer", "project", "status"]:
                 field_id = f"{field}_id"
                 if field_id in mutable_data:
                     mutable_data[field] = mutable_data.get(field_id)
@@ -64,7 +44,7 @@ class SafetyCaseReportViewSet(viewsets.ModelViewSet):
 
             mutable_data = request.data.copy()
 
-            for field in ["project", "reporter", "reviewer", "status"]:
+            for field in ["reporter", "reviewer", "project", "status"]:
                 field_id = f"{field}_id"
                 if field_id in mutable_data:
                     mutable_data[field] = mutable_data.get(field_id)
@@ -78,6 +58,38 @@ class SafetyCaseReportViewSet(viewsets.ModelViewSet):
             if getattr(instance, "_prefetched_objects_cache", None):
                 instance._prefetched_objects_cache = {}
 
+            return Response(serializer.data)
+        except Exception as exc:
+            error_detail = exc.detail if hasattr(exc, "detail") else str(exc)
+            return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)
+
+    def destroy(self, request, *args, **kwargs):
+        try:
+            instance = self.get_object()
+            self.perform_destroy(instance)
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        except Exception as exc:
+            error_detail = exc.detail if hasattr(exc, "detail") else str(exc)
+            return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)
+
+    def list(self, request, *args, **kwargs):
+        try:
+            queryset = self.filter_queryset(self.get_queryset())
+            page = self.paginate_queryset(queryset)
+            if page is not None:
+                serializer = self.get_serializer(page, many=True)
+                return self.get_paginated_response(serializer.data)
+
+            serializer = self.get_serializer(queryset, many=True)
+            return Response(serializer.data)
+        except Exception as exc:
+            error_detail = exc.detail if hasattr(exc, "detail") else str(exc)
+            return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)
+
+    def retrieve(self, request, *args, **kwargs):
+        try:
+            instance = self.get_object()
+            serializer = self.get_serializer(instance)
             return Response(serializer.data)
         except Exception as exc:
             error_detail = exc.detail if hasattr(exc, "detail") else str(exc)

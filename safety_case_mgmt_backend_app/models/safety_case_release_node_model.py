@@ -5,8 +5,11 @@ from safety_case_mgmt_backend_app.models.gsn_element_model import GsnElementMode
 from safety_case_mgmt_backend_app.models.safety_case_level_model import (
     SafetyCaseLevelModel,
 )
+from safety_case_mgmt_backend_app.models.safety_case_model import SafetyCaseModel
 from safety_case_mgmt_backend_app.models.safety_case_release_model import SafetyCaseReleaseModel
 from safety_case_mgmt_backend_app.models.safety_case_release_model import SafetyCaseReleaseModel
+from safety_case_mgmt_backend_app.models.safety_case_report_model import SafetyCaseReportModel
+from safety_case_mgmt_backend_app.models.safety_case_report_node_model import SafetyCaseReportNodeModel
 from safety_case_mgmt_backend_app.models.safety_case_status_model import SafetyCaseStatusModel
 from .audit_base_model import AuditBaseModel
 
@@ -42,22 +45,46 @@ class SafetyCaseReleaseNodeModel(AuditBaseModel):
         on_delete=models.DO_NOTHING,
         db_column="project_id",
     )
+    safety_case = models.ForeignKey(
+        SafetyCaseModel,
+        related_name="safety_case_release_node_safety_case_id_x_safety_case_id",
+        on_delete=models.DO_NOTHING,
+        db_column="safety_case_id",
+    )
     safety_case_release = models.ForeignKey(
         SafetyCaseReleaseModel,
         related_name="safety_case_release_node_safety_case_release_id_x_safety_case_release_id",
         on_delete=models.DO_NOTHING,
         db_column="safety_case_release_id",
     )
+    safety_case_report = models.ForeignKey(
+        SafetyCaseReportModel,
+        related_name="safety_case_release_node_safety_case_report_id_x_safety_case_report_id",
+        on_delete=models.DO_NOTHING,
+        db_column="safety_case_report_id",
+    )
+    safety_case_report_node = models.ForeignKey(
+        SafetyCaseReportNodeModel,
+        related_name="safety_case_release_node_safety_case_report_node_id_x_safety_case_report_node_id",
+        on_delete=models.DO_NOTHING,
+        db_column="safety_case_report_node_id",
+    )
     statement = models.TextField()
+    status = models.ForeignKey(
+        SafetyCaseStatusModel,
+        related_name="safety_case_release_node_status_id_x_status_id",
+        on_delete=models.DO_NOTHING,
+        db_column="status_id",
+    )
     type = models.ForeignKey(
         GsnElementModel,
         related_name="safety_case_release_node_type_id_x_type_id",
         on_delete=models.DO_NOTHING,
         db_column="type_id",
     )
-    version =  models.CharField(max_length=255)
+    version = models.CharField(max_length=255)
 
     class Meta:
         db_table = "safety_case_release_node"
-        verbose_name_plural = "Safety Case release Nodes"
         verbose_name = "Safety Case release Node"
+        verbose_name_plural = "Safety Case release Nodes"
