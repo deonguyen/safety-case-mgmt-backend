@@ -39,13 +39,17 @@ class SafetyCaseReportNodeSerializer(AuditBaseSerializer):
     project_id = serializers.PrimaryKeyRelatedField(
         queryset=ProjectModel.objects.all(), source="project"
     )
-    status_id = serializers.PrimaryKeyRelatedField(
-        queryset=SafetyCaseStatusModel.objects.all(),
-        source="status",
+    safety_case_id = serializers.PrimaryKeyRelatedField(
+        queryset=SafetyCaseModel.objects.all(),
+        source="safety_case",
     )
     safety_case_report_id = serializers.PrimaryKeyRelatedField(
         queryset=SafetyCaseReportModel.objects.all(),
         source="safety_case_report",
+    )
+    status_id = serializers.PrimaryKeyRelatedField(
+        queryset=SafetyCaseStatusModel.objects.all(),
+        source="status",
     )
     type_id = serializers.PrimaryKeyRelatedField(
         queryset=GsnElementModel.objects.all(), source="type"

@@ -30,6 +30,7 @@ class SafetyCaseReportNodeViewSet(viewsets.ModelViewSet):
                 "parent",
                 "project",
                 "safety_case_report",
+                "safety_case",
                 "status",
                 "type",
             ]:
@@ -58,6 +59,7 @@ class SafetyCaseReportNodeViewSet(viewsets.ModelViewSet):
                 "parent",
                 "project",
                 "safety_case_report",
+                "safety_case",
                 "status",
                 "type",
             ]:

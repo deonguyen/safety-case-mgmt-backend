@@ -39,9 +39,6 @@ from safety_case_mgmt_backend_app.models.safety_case_report_model import (
 from safety_case_mgmt_backend_app.models.safety_case_report_node_comment_model import (
     SafetyCaseReportNodeCommentModel,
 )
-from safety_case_mgmt_backend_app.models.safety_case_report_node_map_model import (
-    SafetyCaseReportNodeMapModel,
-)
 from safety_case_mgmt_backend_app.models.safety_case_report_node_model import (
     SafetyCaseReportNodeModel,
 )
@@ -70,7 +67,6 @@ __all__ = [
     "SafetyCaseReportLayoutModel",
     "SafetyCaseReportModel",
     "SafetyCaseReportNodeCommentModel",
-    "SafetyCaseReportNodeMapModel",
     "SafetyCaseReportNodeModel",
     "SafetyCaseReportStatusModel",
     "SafetyCaseStatusModel",
