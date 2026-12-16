@@ -36,14 +36,14 @@ class AuditBaseSerializer(serializers.ModelSerializer):
     def get_created_by_name(self, obj):
         """Return the creator's full name or fallback to username."""
         if obj.created_by:
-            full_name = obj.created_by.get_full_name().strip()
+            full_name = f"{obj.created_by.first_name or ''} {obj.created_by.last_name or ''}".strip()
             return full_name if full_name else obj.created_by.username
         return None
 
     def get_modified_by_name(self, obj):
         """Return the modifier's full name or fallback to username."""
         if obj.modified_by:
-            full_name = obj.modified_by.get_full_name().strip()
+            full_name = f"{obj.modified_by.first_name or ''} {obj.modified_by.last_name or ''}".strip()
             return full_name if full_name else obj.modified_by.username
         return None
 

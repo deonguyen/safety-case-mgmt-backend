@@ -8,7 +8,6 @@ class SafetyCaseLayoutModel(AuditBaseModel):
     """Represents a category created by a user."""
 
     layout = models.JSONField()
-    name = models.CharField(max_length=255, unique=True)
     project = models.ForeignKey(
         ProjectModel,
         related_name="safety_case_layout_project_id_x_project_id",
