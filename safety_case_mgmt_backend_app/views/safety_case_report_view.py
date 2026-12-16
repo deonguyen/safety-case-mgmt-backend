@@ -17,7 +17,7 @@ class SafetyCaseReportViewSet(viewsets.ModelViewSet):
     serializer_class = SafetyCaseReportSerializer
     permission_classes = [IsAuthenticated]
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
-    search_fields = ["title", "version"]
+    search_fields = ["project_id","status_id"]
     ordering_fields = ["created_time", "title"]
 
     def create(self, request, *args, **kwargs):
@@ -75,6 +75,16 @@ class SafetyCaseReportViewSet(viewsets.ModelViewSet):
     def list(self, request, *args, **kwargs):
         try:
             queryset = self.filter_queryset(self.get_queryset())
+
+            filter_kwargs = {}
+            for field in ["project", "status"]:
+                value = request.query_params.get(f"{field}_id") or request.query_params.get(field)
+                if value:
+                    filter_kwargs[f"{field}_id"] = value
+
+            if filter_kwargs:
+                queryset = queryset.filter(**filter_kwargs)
+
             page = self.paginate_queryset(queryset)
             if page is not None:
                 serializer = self.get_serializer(page, many=True)
