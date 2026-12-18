@@ -86,6 +86,7 @@ SAFETY_CASE_STATUSES = [
 ]
 
 COMMENT_TYPES = [
+    {"code": "COMMENT", "name": "COMMENT"},
     {"code": "BLOCK", "name": "BLOCK"},
     {"code": "DEFEAT", "name": "DEFEAT"},
     {"code": "QUESTION", "name": "QUESTION"},
