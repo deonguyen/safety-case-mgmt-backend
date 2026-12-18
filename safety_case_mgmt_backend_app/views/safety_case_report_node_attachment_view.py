@@ -18,8 +18,13 @@ class SafetyCaseReportNodeAttachmentViewSet(viewsets.ModelViewSet):
     serializer_class = SafetyCaseReportNodeAttachmentSerializer
     permission_classes = [IsAuthenticated]
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
-    search_fields = ["link"]
-    ordering_fields = ["created_time", "id"]
+    search_fields = [
+        field.name
+        for field in SafetyCaseReportNodeAttachmentModel._meta.fields
+        if field.get_internal_type() in ["CharField", "TextField"]
+        and field.name not in ["created_by", "modified_by"]
+    ] or ["link"]
+    ordering_fields = "__all__"
 
     def get_queryset(self):
         """Optimize foreign key lookups if relation fields are present."""
@@ -27,15 +32,14 @@ class SafetyCaseReportNodeAttachmentViewSet(viewsets.ModelViewSet):
         rel_fields = [
             field.name
             for field in SafetyCaseReportNodeAttachmentModel._meta.fields
-            if field.is_relation
-            and field.name in ["project", "safety_case_report_node", "node"]
+            if field.is_relation and field.name not in ["created_by", "modified_by"]
         ]
         if rel_fields:
             queryset = queryset.select_related(*rel_fields)
         return queryset
 
     def _get_filter_kwargs(self, query_params):
-        """Extract and resolve project_id and node_id filter parameters."""
+        """Extract and resolve filter parameters for all model properties."""
         filter_kwargs = {}
 
         node_id = (
@@ -58,26 +62,56 @@ class SafetyCaseReportNodeAttachmentViewSet(viewsets.ModelViewSet):
             elif hasattr(SafetyCaseReportNodeAttachmentModel, "node"):
                 filter_kwargs["node__project_id"] = project_id
 
+        model_field_names = {
+            field.name for field in SafetyCaseReportNodeAttachmentModel._meta.fields
+        }
+        excluded_params = {
+            "page",
+            "page_size",
+            "ordering",
+            "search",
+            "node",
+            "node_id",
+            "safety_case_report_node",
+            "safety_case_report_node_id",
+            "project",
+            "project_id",
+        }
         for key, value in query_params.items():
-            if key.endswith("_id") and key not in ["node_id", "project_id"] and value:
+            if not value or key in excluded_params:
+                continue
+            if key in model_field_names:
+                filter_kwargs[key] = value
+            elif key.endswith("_id") and (
+                key in model_field_names or key[:-3] in model_field_names
+            ):
                 filter_kwargs[key] = value
 
         return filter_kwargs
 
     def _normalize_attachment_data(self, data):
-        """Map *_id fields to the foreign key field names expected by the serializer."""
+        """Map relation fields and *_id keys bi-directionally for serializer compatibility."""
         mutable_data = data.copy() if hasattr(data, "copy") else dict(data)
 
         if "node_id" in mutable_data:
             if hasattr(SafetyCaseReportNodeAttachmentModel, "safety_case_report_node"):
                 mutable_data.setdefault("safety_case_report_node", mutable_data["node_id"])
+                mutable_data.setdefault("safety_case_report_node_id", mutable_data["node_id"])
             elif hasattr(SafetyCaseReportNodeAttachmentModel, "node"):
                 mutable_data.setdefault("node", mutable_data["node_id"])
+                mutable_data.setdefault("node_id", mutable_data["node_id"])
 
-        for field in ["project", "safety_case_report_node", "node"]:
+        rel_fields = [
+            field.name
+            for field in SafetyCaseReportNodeAttachmentModel._meta.fields
+            if field.is_relation and field.name not in ["created_by", "modified_by"]
+        ]
+        for field in rel_fields:
             field_id = f"{field}_id"
-            if field_id in mutable_data:
-                mutable_data[field] = mutable_data.get(field_id)
+            if field_id in mutable_data and field not in mutable_data:
+                mutable_data[field] = mutable_data[field_id]
+            elif field in mutable_data and field_id not in mutable_data:
+                mutable_data[field_id] = mutable_data[field]
 
         return mutable_data
 
@@ -92,9 +126,18 @@ class SafetyCaseReportNodeAttachmentViewSet(viewsets.ModelViewSet):
             error_detail = exc.detail if hasattr(exc, "detail") else str(exc)
             return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)
 
+    def perform_create(self, serializer):
+        user = self.request.user if self.request.user.is_authenticated else None
+        serializer.save(created_by=user, modified_by=user)
+
+    def partial_update(self, request, *args, **kwargs):
+        """Handle partial updates (PATCH) of new or existing properties."""
+        kwargs["partial"] = True
+        return self.update(request, *args, **kwargs)
+
     def update(self, request, *args, **kwargs):
         try:
-            partial = kwargs.pop("partial", False)
+            partial = kwargs.pop("partial", request.method == "PATCH")
             instance = self.get_object()
             mutable_data = self._normalize_attachment_data(request.data)
             serializer = self.get_serializer(
@@ -110,6 +153,10 @@ class SafetyCaseReportNodeAttachmentViewSet(viewsets.ModelViewSet):
         except Exception as exc:
             error_detail = exc.detail if hasattr(exc, "detail") else str(exc)
             return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)
+
+    def perform_update(self, serializer):
+        user = self.request.user if self.request.user.is_authenticated else None
+        serializer.save(modified_by=user)
 
     def destroy(self, request, *args, **kwargs):
         try:
