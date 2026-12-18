@@ -10,6 +10,9 @@ GSN_ELEMENTS = [
     {"type": "Context", "shape": "Rounded Rectangle"},
     {"type": "Assumption", "shape": "Oval with an A at the bottom right"},
     {"type": "Justification", "shape": "Oval with a J at the bottom right"},
+    {"type": "Claim", "shape": "Blue Oval / Circle"},
+    {"type": "Argument", "shape": "Green Rounded Rectangle"},
+    {"type": "Evidence", "shape": "Pink Rectangle"},
 ]
 
 GSN_RELATIONSHIPS = [
@@ -74,24 +77,6 @@ SAFETY_CASE_LEVELS = [
     {"code": "7", "name": "Compliance"},
 ]
 
-GSN_CLAIM_ARGUMENT_EVIDENCE = [
-    {
-        "type": "Claim",
-        "shape": "Blue Oval / Circle",
-        "description": "A true-or-false statement asserting a specific property of the system or subsystem.",
-    },
-    {
-        "type": "Argument",
-        "shape": "Green Rounded Rectangle",
-        "description": "The inference rule or reasoning step linking sub-claims or evidence to a parent claim.",
-    },
-    {
-        "type": "Evidence",
-        "shape": "Pink Rectangle",
-        "description": "Artifacts, test results, or operational data used as the foundation for an argument.",
-    },
-]
-
 SAFETY_CASE_STATUSES = [
     {"code": "BLOCKED", "name": "BLOCKED"},
     {"code": "DEFEATED", "name": "DEFEATED"},
@@ -114,6 +99,7 @@ SAFETY_CASE_REPORT_STATUSES = [
     {"code": "RELEASED", "name": "RELEASED"},
 ]
 
+
 def _get_model(apps, model_name):
     """Retrieve model from historical migration apps or fallback to global apps."""
     try:
@@ -121,6 +107,7 @@ def _get_model(apps, model_name):
     except LookupError:
         try:
             from django.apps import apps as global_apps
+
             return global_apps.get_model("safety_case_mgmt_backend_app", model_name)
         except LookupError:
             return None
@@ -134,11 +121,10 @@ def create_initial_data(apps, schema_editor):
     GsnRelationshipModel = _get_model(apps, "GsnRelationshipModel")
     GsnDecoratorModifierModel = _get_model(apps, "GsnDecoratorModifierModel")
     SafetyCaseLevelModel = _get_model(apps, "SafetyCaseLevelModel")
-    GsnClaimArgumentEvidenceModel = _get_model(apps, "GsnClaimArgumentEvidenceModel")
     SafetyCaseStatusModel = _get_model(apps, "SafetyCaseStatusModel")
     CommentTypeModel = _get_model(apps, "CommentTypeModel")
     SafetyCaseReportStatusModel = _get_model(apps, "SafetyCaseReportStatusModel")
-    
+
     # 1. Create Users
     username = os.environ.get("DJANGO_SUPERUSER_USERNAME", "admin")
     email = os.environ.get("DJANGO_SUPERUSER_EMAIL", "admin@example.com")
@@ -221,19 +207,8 @@ def create_initial_data(apps, schema_editor):
                 code=item["code"],
                 defaults=defaults,
             )
-            
-    # 7. Create GSN Claim, Argument, and Evidence Elements
-    if GsnClaimArgumentEvidenceModel:
-        for item in GSN_CLAIM_ARGUMENT_EVIDENCE:
-            GsnClaimArgumentEvidenceModel.objects.update_or_create(
-                type=item["type"],
-                defaults={
-                    "shape": item["shape"],
-                    "description": item.get("description", ""),
-                },
-            )
 
-    # 8. Create Safety Case Statuses
+    # 7. Create Safety Case Statuses
     if SafetyCaseStatusModel:
         field_names = [f.name for f in SafetyCaseStatusModel._meta.fields]
         for item in SAFETY_CASE_STATUSES:
@@ -248,7 +223,7 @@ def create_initial_data(apps, schema_editor):
                 defaults=defaults,
             )
 
-    # 9. Create Comment Types
+    # 8. Create Comment Types
     if CommentTypeModel:
         field_names = [f.name for f in CommentTypeModel._meta.fields]
         for item in COMMENT_TYPES:
@@ -263,7 +238,7 @@ def create_initial_data(apps, schema_editor):
                 defaults=defaults,
             )
 
-    # 10. Create Safety Case Report Statuses
+    # 9. Create Safety Case Report Statuses
     if SafetyCaseReportStatusModel:
         field_names = [f.name for f in SafetyCaseReportStatusModel._meta.fields]
         for item in SAFETY_CASE_REPORT_STATUSES:
@@ -278,6 +253,7 @@ def create_initial_data(apps, schema_editor):
                 defaults=defaults,
             )
 
+
 def remove_initial_data(apps, schema_editor):
     """Rollback initial data creation."""
     ProjectModel = apps.get_model("safety_case_mgmt_backend_app", "ProjectModel")
@@ -286,7 +262,6 @@ def remove_initial_data(apps, schema_editor):
     GsnRelationshipModel = _get_model(apps, "GsnRelationshipModel")
     GsnDecoratorModifierModel = _get_model(apps, "GsnDecoratorModifierModel")
     SafetyCaseLevelModel = _get_model(apps, "SafetyCaseLevelModel")
-    GsnClaimArgumentEvidenceModel = _get_model(apps, "GsnClaimArgumentEvidenceModel")
     SafetyCaseStatusModel = _get_model(apps, "SafetyCaseStatusModel")
     CommentTypeModel = _get_model(apps, "CommentTypeModel")
     SafetyCaseReportStatusModel = _get_model(apps, "SafetyCaseReportStatusModel")
@@ -319,29 +294,27 @@ def remove_initial_data(apps, schema_editor):
         level_codes = [item["code"] for item in SAFETY_CASE_LEVELS]
         SafetyCaseLevelModel.objects.filter(code__in=level_codes).delete()
 
-    # 7. Remove initial GSN Claim, Argument, and Evidence Elements
-    if GsnClaimArgumentEvidenceModel:
-        cae_types = [item["type"] for item in GSN_CLAIM_ARGUMENT_EVIDENCE]
-        GsnClaimArgumentEvidenceModel.objects.filter(type__in=cae_types).delete()
-
-    # 8. Remove initial Safety Case Statuses
+    # 7. Remove initial Safety Case Statuses
     if SafetyCaseStatusModel:
         status_codes = [item["code"] for item in SAFETY_CASE_STATUSES]
         SafetyCaseStatusModel.objects.filter(code__in=status_codes).delete()
 
-    # 9. Remove initial Comment Types
+    # 8. Remove initial Comment Types
     if CommentTypeModel:
         type_codes = [item["code"] for item in COMMENT_TYPES]
         CommentTypeModel.objects.filter(code__in=type_codes).delete()
 
-    # 10. Remove initial Safety Case Report Statuses
+    # 9. Remove initial Safety Case Report Statuses
     if SafetyCaseReportStatusModel:
         report_status_codes = [item["code"] for item in SAFETY_CASE_REPORT_STATUSES]
-        SafetyCaseReportStatusModel.objects.filter(code__in=report_status_codes).delete()
+        SafetyCaseReportStatusModel.objects.filter(
+            code__in=report_status_codes
+        ).delete()
+
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("safety_case_mgmt_backend_app", "0001_initial"),   
+        ("safety_case_mgmt_backend_app", "0001_initial"),
     ]
 
     operations = [
