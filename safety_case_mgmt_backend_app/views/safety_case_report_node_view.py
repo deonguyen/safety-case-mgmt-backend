@@ -1,4 +1,6 @@
+from django.db import transaction
 from rest_framework import filters, status, viewsets
+from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
@@ -20,24 +22,30 @@ class SafetyCaseReportNodeViewSet(viewsets.ModelViewSet):
     search_fields = ["code", "name", "statement", "version"]
     ordering_fields = ["code", "name", "created_time"]
 
+    def _normalize_node_data(self, data):
+        """Map *_id fields to the foreign key field names expected by the serializer."""
+        item = data.copy() if hasattr(data, "copy") else dict(data)
+        for field in [
+            "level",
+            "owner",
+            "parent",
+            "project",
+            "safety_case_report",
+            "safety_case",
+            "status",
+            "type",
+        ]:
+            field_id = f"{field}_id"
+            if field_id in item:
+                item[field] = item.get(field_id)
+        return item
+
     def create(self, request, *args, **kwargs):
+        if isinstance(request.data, list):
+            return self.bulk_create(request, *args, **kwargs)
+
         try:
-            mutable_data = request.data.copy()
-
-            for field in [
-                "level",
-                "owner",
-                "parent",
-                "project",
-                "safety_case_report",
-                "safety_case",
-                "status",
-                "type",
-            ]:
-                field_id = f"{field}_id"
-                if field_id in mutable_data:
-                    mutable_data[field] = mutable_data.get(field_id)
-
+            mutable_data = self._normalize_node_data(request.data)
             serializer = self.get_serializer(data=mutable_data)
             serializer.is_valid(raise_exception=True)
             self.perform_create(serializer)
@@ -45,6 +53,42 @@ class SafetyCaseReportNodeViewSet(viewsets.ModelViewSet):
         except Exception as exc:
             error_detail = exc.detail if hasattr(exc, "detail") else str(exc)
             return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)
+
+    @action(detail=False, methods=["post"], url_path="bulk_create")
+    def bulk_create(self, request, *args, **kwargs):
+        try:
+            data = request.data
+            if isinstance(data, dict):
+                data = data.get("nodes") or data.get("items") or data.get("data")
+
+            if not isinstance(data, list):
+                return Response(
+                    {
+                        "error": "Expected a list of items or an object containing a list under 'nodes', 'items', or 'data'."
+                    },
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            if not data:
+                return Response(
+                    {"error": "The list of nodes cannot be empty."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            normalized_data = [self._normalize_node_data(item) for item in data]
+            serializer = self.get_serializer(data=normalized_data, many=True)
+            serializer.is_valid(raise_exception=True)
+
+            with transaction.atomic():
+                self.perform_bulk_create(serializer)
+
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        except Exception as exc:
+            error_detail = exc.detail if hasattr(exc, "detail") else str(exc)
+            return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)
+
+    def perform_bulk_create(self, serializer):
+        serializer.save()
 
     def update(self, request, *args, **kwargs):
         try:
