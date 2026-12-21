@@ -25,7 +25,7 @@ class SafetyCaseLevelViewSet(viewsets.ModelViewSet):
     pagination_class = StandardResultsSetPagination
     permission_classes = [permissions.IsAuthenticated]
     filter_backends = [django_filters.rest_framework.DjangoFilterBackend]
-    filterset_fields = ["code", "name"]
+    filterset_fields = ["id", "code", "name", "description"]
 
     def create(self, request, *args, **kwargs):
         try:
