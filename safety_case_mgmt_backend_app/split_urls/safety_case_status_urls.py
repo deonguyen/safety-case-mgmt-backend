@@ -6,7 +6,7 @@ from safety_case_mgmt_backend_app.views.safety_case_status_view import (
 
 router = DefaultRouter()
 router.register(
-    r"safetycasestatuses", SafetyCaseStatusViewSet, basename="safetycasestatus"
+    r"safetycasestatuses", SafetyCaseStatusViewSet, basename="safetycasestatuses"
 )
 
 urlpatterns = router.urls

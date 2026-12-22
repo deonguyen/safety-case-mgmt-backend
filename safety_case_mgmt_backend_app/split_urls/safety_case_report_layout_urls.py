@@ -8,7 +8,7 @@ router = DefaultRouter()
 router.register(
     r"safetycasereportlayouts",
     SafetyCaseReportLayoutViewSet,
-    basename="safetycasereportlayout",
+    basename="safetycasereportlayouts",
 )
 
 urlpatterns = router.urls

@@ -25,7 +25,7 @@ class GsnDecoratorModifierViewSet(viewsets.ModelViewSet):
     pagination_class = StandardResultsSetPagination
     permission_classes = [permissions.IsAuthenticated]
     filter_backends = [django_filters.rest_framework.DjangoFilterBackend]
-    filterset_fields = ["type", "shape"]
+    filterset_fields = ["id", "type", "shape", "description"]
 
     def create(self, request, *args, **kwargs):
         try:

@@ -8,7 +8,7 @@ router = DefaultRouter()
 router.register(
     r"safetycasereportnodeattachments",
     SafetyCaseReportNodeAttachmentViewSet,
-    basename="safetycasereportnodeattachment",
+    basename="safetycasereportnodeattachments",
 )
 
 urlpatterns = router.urls

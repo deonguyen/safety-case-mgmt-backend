@@ -134,9 +134,44 @@ class SafetyCaseReportNodeViewSet(viewsets.ModelViewSet):
             error_detail = exc.detail if hasattr(exc, "detail") else str(exc)
             return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)
 
+    def _get_filter_kwargs(self, query_params):
+        """Extract and resolve filter parameters for all model properties."""
+        filter_kwargs = {}
+        model_field_names = {
+            field.name for field in SafetyCaseReportNodeModel._meta.fields
+        }
+        excluded_params = {
+            "page",
+            "page_size",
+            "ordering",
+            "search",
+        }
+        for key, value in query_params.items():
+            if not value or key in excluded_params:
+                continue
+            if value.lower() in ["null", "none"]:
+                clean_key = key[:-3] if key.endswith("_id") else key
+                if clean_key in model_field_names:
+                    filter_kwargs[f"{clean_key}__isnull"] = True
+                    continue
+            if key.endswith("__isnull") and key[:-8] in model_field_names:
+                filter_kwargs[key] = value.lower() in ["true", "1"]
+            elif key in model_field_names:
+                filter_kwargs[key] = value
+            elif key.endswith("_id") and (
+                key in model_field_names or key[:-3] in model_field_names
+            ):
+                filter_kwargs[key] = value
+
+        return filter_kwargs
+
     def list(self, request, *args, **kwargs):
         try:
             queryset = self.filter_queryset(self.get_queryset())
+            filter_kwargs = self._get_filter_kwargs(request.query_params)
+            if filter_kwargs:
+                queryset = queryset.filter(**filter_kwargs)
+
             page = self.paginate_queryset(queryset)
             if page is not None:
                 serializer = self.get_serializer(page, many=True)
