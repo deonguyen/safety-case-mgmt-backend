@@ -10,6 +10,9 @@ from safety_case_mgmt_backend_app.models.gsn_relationship_model import (
 )
 from safety_case_mgmt_backend_app.models.project_model import ProjectModel
 
+from safety_case_mgmt_backend_app.models.safety_case_attachment import (
+    SafetyCaseAttachmentModel,
+)
 from safety_case_mgmt_backend_app.models.safety_case_layout_model import (
     SafetyCaseLayoutModel,
 )
@@ -23,6 +26,9 @@ from safety_case_mgmt_backend_app.models.safety_case_release_layout_model import
 from safety_case_mgmt_backend_app.models.safety_case_release_model import (
     SafetyCaseReleaseModel,
 )
+from safety_case_mgmt_backend_app.models.safety_case_release_node_attachment import (
+    SafetyCaseReleaseNodeAttachmentModel,
+)
 from safety_case_mgmt_backend_app.models.safety_case_release_node_model import (
     SafetyCaseReleaseNodeModel,
 )
@@ -32,8 +38,14 @@ from safety_case_mgmt_backend_app.models.safety_case_report_layout_model import 
 from safety_case_mgmt_backend_app.models.safety_case_report_model import (
     SafetyCaseReportModel,
 )
+from safety_case_mgmt_backend_app.models.safety_case_report_node_attachment import (
+    SafetyCaseReportNodeAttachmentModel,
+)
 from safety_case_mgmt_backend_app.models.safety_case_report_node_comment_model import (
     SafetyCaseReportNodeCommentModel,
+)
+from safety_case_mgmt_backend_app.models.safety_case_report_node_history_model import (
+    SafetyCaseReportNodeHistoryModel,
 )
 from safety_case_mgmt_backend_app.models.safety_case_report_node_model import (
     SafetyCaseReportNodeModel,
@@ -53,15 +65,19 @@ __all__ = [
     "GsnElementModel",
     "GsnRelationshipModel",
     "ProjectModel",
+    "SafetyCaseAttachmentModel",
     "SafetyCaseLayoutModel",
     "SafetyCaseLevelModel",
     "SafetyCaseModel",
     "SafetyCaseReleaseLayoutModel",
     "SafetyCaseReleaseModel",
+    "SafetyCaseReleaseNodeAttachmentModel",
     "SafetyCaseReleaseNodeModel",
     "SafetyCaseReportLayoutModel",
     "SafetyCaseReportModel",
+    "SafetyCaseReportNodeAttachmentModel",
     "SafetyCaseReportNodeCommentModel",
+    "SafetyCaseReportNodeHistoryModel",
     "SafetyCaseReportNodeModel",
     "SafetyCaseReportStatusModel",
     "SafetyCaseStatusModel",
