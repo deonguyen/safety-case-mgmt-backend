@@ -66,6 +66,76 @@ class SafetyCaseReportNodeHistoryViewSet(viewsets.ModelViewSet):
 
         return filter_kwargs
 
+    def _normalize_history_data(self, data):
+        """Map relation fields and *_id keys bi-directionally for serializer compatibility."""
+        mutable_data = data.copy() if hasattr(data, "copy") else dict(data)
+
+        rel_fields = [
+            field.name
+            for field in SafetyCaseReportNodeHistoryModel._meta.fields
+            if field.is_relation and field.name not in ["created_by", "modified_by"]
+        ]
+        for field in rel_fields:
+            field_id = f"{field}_id"
+            if field_id in mutable_data and field not in mutable_data:
+                mutable_data[field] = mutable_data[field_id]
+            elif field in mutable_data and field_id not in mutable_data:
+                mutable_data[field_id] = mutable_data[field]
+
+        return mutable_data
+
+    def create(self, request, *args, **kwargs):
+        try:
+            mutable_data = self._normalize_history_data(request.data)
+            serializer = self.get_serializer(data=mutable_data)
+            serializer.is_valid(raise_exception=True)
+            self.perform_create(serializer)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        except Exception as exc:
+            error_detail = exc.detail if hasattr(exc, "detail") else str(exc)
+            return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)
+
+    def perform_create(self, serializer):
+        user = self.request.user if self.request.user.is_authenticated else None
+        serializer.save(created_by=user, modified_by=user)
+
+    def partial_update(self, request, *args, **kwargs):
+        """Handle partial updates (PATCH) of new or existing properties."""
+        kwargs["partial"] = True
+        return self.update(request, *args, **kwargs)
+
+    def update(self, request, *args, **kwargs):
+        try:
+            partial = kwargs.pop("partial", request.method == "PATCH")
+            instance = self.get_object()
+            mutable_data = self._normalize_history_data(request.data)
+            serializer = self.get_serializer(
+                instance, data=mutable_data, partial=partial
+            )
+            serializer.is_valid(raise_exception=True)
+            self.perform_update(serializer)
+
+            if getattr(instance, "_prefetched_objects_cache", None):
+                instance._prefetched_objects_cache = {}
+
+            return Response(serializer.data)
+        except Exception as exc:
+            error_detail = exc.detail if hasattr(exc, "detail") else str(exc)
+            return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)
+
+    def perform_update(self, serializer):
+        user = self.request.user if self.request.user.is_authenticated else None
+        serializer.save(modified_by=user)
+
+    def destroy(self, request, *args, **kwargs):
+        try:
+            instance = self.get_object()
+            self.perform_destroy(instance)
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        except Exception as exc:
+            error_detail = exc.detail if hasattr(exc, "detail") else str(exc)
+            return Response({"error": error_detail}, status=status.HTTP_400_BAD_REQUEST)
+
     def list(self, request, *args, **kwargs):
         try:
             queryset = self.filter_queryset(self.get_queryset())
