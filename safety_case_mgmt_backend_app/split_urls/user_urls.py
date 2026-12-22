@@ -7,9 +7,9 @@ router.register(r"users", UserViewSet, basename="user")
 
 urlpatterns = [
     path(
-        "users/get_user_by_email/",
+        "users/getuserbyemail/",
         UserViewSet.as_view({"get": "get_user_by_email"}),
-        name="get-user-by-email",
+        name="getuserbyemail",
     ),
     path("", include(router.urls)),
 ]

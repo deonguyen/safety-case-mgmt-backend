@@ -4,6 +4,6 @@ from safety_case_mgmt_backend_app.views.safety_case_release_view import (
 )
 
 router = DefaultRouter()
-router.register(r"safetycasereleases", SafetyCaseReleaseViewSet)
+router.register(r"safetycasereleases", SafetyCaseReleaseViewSet, basename="safetycasereleases")
 
 urlpatterns = router.urls

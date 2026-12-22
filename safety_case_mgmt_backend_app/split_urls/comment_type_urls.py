@@ -4,7 +4,7 @@ from safety_case_mgmt_backend_app.views.comment_type_view import CommentTypeView
 
 router = DefaultRouter()
 router.register(
-    r"commenttypes", CommentTypeViewSet, basename="comment-type"
+    r"commenttypes", CommentTypeViewSet, basename="commenttypes"
 )
 
 urlpatterns = router.urls

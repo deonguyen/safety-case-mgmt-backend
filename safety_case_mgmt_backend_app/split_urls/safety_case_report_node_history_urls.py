@@ -6,9 +6,9 @@ from safety_case_mgmt_backend_app.views.safety_case_report_node_history_view imp
 
 router = DefaultRouter()
 router.register(
-    r"safety-case-report-node-histories",
+    r"safetycasereportnodehistories",
     SafetyCaseReportNodeHistoryViewSet,
-    basename="safety-case-report-node-history",
+    basename="safetycasereportnodehistories",
 )
 
 urlpatterns = [
